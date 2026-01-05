@@ -1,0 +1,420 @@
+/* About Section (Activities) */
+.about-section {
+  padding: 6rem 0;
+  background-color: #222222;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .about-section {
+    padding: 10rem 0 15rem;
+  }
+}
+
+.about-container {
+  max-width: 1400px;
+  /* Increased Max Width */
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 1400px) {
+  .about-container {
+    padding: 0;
+    /* Full Width on Large Screens */
+  }
+}
+
+/* Folder Tabs */
+.activities-folder-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.folder-tabs {
+  display: flex;
+  gap: 0;
+  padding-left: 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Hide scrollbar */
+  position: relative;
+  /* CRITICAL: No z-index here to allow interleaving */
+  z-index: auto;
+  margin-bottom: -5px;
+  /* Pull content up to overlap tabs */
+  padding-bottom: 2px;
+  /* Prevent clipping of active tab shadow/bottom */
+}
+
+.folder-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Inactive (Default) Tab */
+.folder-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  flex: 1;
+  min-width: fit-content;
+  background-color: #1A1A1A;
+  /* Darker, inactive */
+  color: #64748B;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* Subtle border */
+  border-bottom: none;
+  border-radius: 1rem 1rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  position: relative;
+  margin-right: -10px;
+  /* Overlap horizontally */
+
+  /* CRITICAL: Sit BEHIND the folder content */
+  z-index: 1;
+  top: 4px;
+  /* Push down slightly to look "behind" */
+}
+
+@media (min-width: 1024px) {
+  .folder-tabs {
+    padding-left: 3rem;
+  }
+
+  .folder-tab {
+    flex: initial;
+    padding: 1.25rem 3rem;
+    font-size: 1.25rem;
+    border-radius: 1.5rem 1.5rem 0 0;
+    justify-content: flex-start;
+    margin-right: -20px;
+  }
+}
+
+.folder-tab:hover {
+  background-color: #222;
+  color: #E2E8F0;
+  z-index: 5;
+  /* Lift on hover, but still below content (which is 10) unless active */
+}
+
+/* Active Tab Styles */
+/* Active Tab Styles */
+.folder-tab.active {
+  background-color: #1E1E1E;
+  /* Match Content BG */
+  color: #FFFFFF;
+  font-weight: 700;
+
+  /* CRITICAL: Sit IN FRONT of folder content */
+  z-index: 20 !important;
+  box-shadow: none;
+  top: 4px;
+  /* Move DOWN to overlap content border */
+
+  /* The Border Look */
+  border-style: solid;
+  border-width: 4px 4px 0 4px;
+  /* Connected top border */
+  border-bottom: none;
+
+  /* Extend bottom to mask content border */
+  padding-bottom: 1rem;
+
+  /* Compensate for border width in padding */
+  padding-top: calc(1rem - 4px);
+  padding-left: calc(2rem - 4px);
+  padding-right: calc(2rem - 4px);
+}
+
+@media (min-width: 1024px) {
+  .folder-tab.active {
+    padding-top: calc(1.25rem - 4px);
+    padding-left: calc(3rem - 4px);
+    padding-right: calc(3rem - 4px);
+    padding-bottom: 1.5rem;
+    top: 4px;
+    /* Ensure desktop overlap is correct */
+  }
+}
+
+/* Theme Colors */
+.folder-tab.tab-blue.active {
+  border-color: #345FFF;
+  color: #345FFF;
+}
+
+.folder-tab.tab-purple.active {
+  border-color: #A855F7;
+  color: #A855F7;
+}
+
+.folder-tab.tab-green.active {
+  border-color: #10B981;
+  color: #10B981;
+}
+
+.tab-icon {
+  display: flex;
+  align-items: center;
+}
+
+/* Folder Content Body */
+.folder-content {
+  background: #1E1E1E;
+  border-radius: 2rem;
+  padding: 2rem;
+  min-height: 500px;
+  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.5);
+  position: relative;
+
+  /* CRITICAL: Stacking level between Inactive (1) and Active (20) tabs */
+  z-index: 10;
+
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* Outer border */
+  transition: all 0.5s ease;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .folder-content {
+    padding: 4rem 5rem;
+    border-radius: 0 2rem 2rem 2rem;
+    /* Hard angle at top-left for "Folder" feel? Optional. Let's keep smooth. */
+    border-radius: 3rem;
+  }
+}
+
+/* Colored Top Border for Content */
+.folder-content.theme-blue {
+  border-top: 4px solid #345FFF;
+}
+
+.folder-content.theme-purple {
+  border-top: 4px solid #A855F7;
+}
+
+.folder-content.theme-green {
+  border-top: 4px solid #10B981;
+}
+
+/* Remove old leftover active classes if any */
+
+/* We need to color the active TAB's top border to match */
+/* Since I can't target "active tab when blue theme is active" easily in CSS without JS changes to the tab className...
+   I will rely on the JS adding specific classes to the active button if possible, OR generic behavior.
+   Actually, the user asked for "blue, purple, green" order, implying distinctive colors.
+   Let's use the `style` prop in the TSX to pass the color directly or add a class.
+*/
+
+
+.folder-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.folder-header-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.6rem 1.2rem;
+  border-radius: 99px;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.theme-blue .folder-header-badge {
+  color: #345FFF;
+  border-color: #345FFF;
+  background: rgba(52, 95, 255, 0.1);
+}
+
+.theme-green .folder-header-badge {
+  color: #10B981;
+  border-color: #10B981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.theme-purple .folder-header-badge {
+  color: #A855F7;
+  border-color: #A855F7;
+  background: rgba(168, 85, 247, 0.1);
+}
+
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .activity-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+}
+
+/* Info Section */
+.info-group {
+  margin-bottom: 3.5rem;
+}
+
+.info-label {
+  font-size: 1.1rem;
+  color: #64748B;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Header Typography Fix */
+.about-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.about-subtitle {
+  font-size: 1.125rem;
+  color: #94A3B8;
+  max-width: 600px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .about-title {
+    font-size: 3rem;
+  }
+}
+
+.info-text {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.theme-blue .info-text {
+  text-shadow: 0 0 30px rgba(52, 95, 255, 0.2);
+}
+
+.theme-green .info-text {
+  text-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+}
+
+.theme-purple .info-text {
+  text-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+}
+
+
+.info-text.description {
+  font-size: 1.25rem;
+  /* Larger Description */
+  font-weight: 400;
+  color: #D4D4D4;
+  line-height: 1.7;
+  text-shadow: none;
+}
+
+/* Curriculum Section - Feature List Style */
+.activity-curriculum {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2rem;
+  padding: 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Header */
+.about-header {
+  text-align: left;
+  margin-bottom: 8rem;
+  /* Increased spacing */
+  padding: 0 1.5rem;
+  /* Keep header padded */
+}
+
+.curriculum-title {
+  font-size: 1.5rem;
+  color: #FFFFFF;
+  margin-bottom: 2rem;
+  padding-bottom: 0;
+  border-bottom: none;
+  font-weight: 700;
+}
+
+.curriculum-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.curriculum-item {
+  position: relative;
+  padding-left: 2.5rem;
+  color: #E2E8F0;
+  font-size: 1.2rem;
+  /* Larger items */
+  font-weight: 500;
+}
+
+/* Custom Checkmark Icon per theme */
+.curriculum-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+  /* Default Check SVG encoded */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23345FFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+.theme-green .curriculum-item::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+.theme-purple .curriculum-item::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A855F7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+
+/* Animation */
+.animate-file-slide {
+  animation: fileSlide 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes fileSlide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

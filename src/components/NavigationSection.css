@@ -34,7 +34,7 @@
 
 @media (min-width: 1280px) {
   .navigation-desktop {
-    padding: 1.5rem 5rem;
+    padding: 1.5rem 0;
   }
 }
 

@@ -2,14 +2,61 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KODE KOREA</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KODE KOREA</title>
 </head>
 
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+        (function () {
+            const link = document.querySelector("link[rel~='icon']") || document.createElement('link');
+            link.type = 'image/png';
+            link.rel = 'icon';
+            document.head.appendChild(link);
+
+            const logoUrl = '/kodekorealogo.png'; // The original WHITE logo
+
+            function updateFavicon() {
+                const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+                if (isDarkMode) {
+                    // Dark Mode: Use original WHITE logo
+                    link.href = logoUrl;
+                } else {
+                    // Light Mode: Create BLACK logo via Canvas
+                    const img = new Image();
+                    img.crossOrigin = 'Anonymous';
+                    img.src = logoUrl;
+                    img.onload = function () {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        const ctx = canvas.getContext('2d');
+
+                        // Draw original (White)
+                        ctx.drawImage(img, 0, 0);
+
+                        // Composite operation to change color to Black
+                        // Source-in keeps the shape (alpha) but takes the fill color
+                        ctx.globalCompositeOperation = 'source-in';
+                        ctx.fillStyle = '#000000'; // Black color
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                        link.href = canvas.toDataURL('image/png');
+                    };
+                }
+            }
+
+            // Initial check
+            updateFavicon();
+
+            // Listen for changes
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateFavicon);
+        })();
+    </script>
 </body>
 
 </html>

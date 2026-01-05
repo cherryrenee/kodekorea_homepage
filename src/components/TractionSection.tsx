@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, animate } from 'framer-motion';
-import './StatisticsSection.css';
+import './TractionSection.css';
 
 const PARTNERS = [
   { name: "경남교육청", src: "/brand_logo/경남_교육청.png" },
@@ -34,17 +34,17 @@ function Counter({ from, to }: { from: number; to: number }) {
     if (inView) {
       const controls = animate(from, to, {
         duration: 2.5,
-        ease: "circOut",
+        ease: "linear",
         onUpdate: (latest) => setCount(latest)
       });
       return () => controls.stop();
     }
   }, [inView, from, to]);
 
-  return <span ref={ref}>{Math.round(count).toLocaleString()}</span>;
+  return <span ref={ref}>{(Math.floor(count / 50) * 50).toLocaleString()}</span>;
 }
 
-export function StatisticsSection() {
+export function TractionSection() {
   return (
     <section className="statistics-section-new">
       <div className="statistics-container-new">

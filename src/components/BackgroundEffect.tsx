@@ -2,104 +2,150 @@ import React, { useEffect, useRef } from 'react';
 
 export function BackgroundEffect() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const canvas = canvasRef.current;
+        const container = containerRef.current;
         if (!canvas) return;
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { alpha: false }); // Optimization: No transparency on main canvas
         if (!ctx) return;
 
         let width = window.innerWidth;
         let height = window.innerHeight;
         let animationFrameId: number;
+        let isVisible = true;
 
-        // Noise Canvas (Off-screen)
+        // 1. Pre-generate Noise Pattern (Cached)
         const noiseCanvas = document.createElement('canvas');
+        noiseCanvas.width = 200;
+        noiseCanvas.height = 200;
         const noiseCtx = noiseCanvas.getContext('2d');
-        const resizeNoise = (w: number, h: number) => {
-            noiseCanvas.width = 200; // Small repeating texture for performance
-            noiseCanvas.height = 200;
-            if (noiseCtx) {
-                const imageData = noiseCtx.createImageData(200, 200);
-                const data = imageData.data;
-                for (let i = 0; i < data.length; i += 4) {
-                    // High frequency noise
-                    const val = Math.random() * 255;
-                    data[i] = val;     // R
-                    data[i + 1] = val; // G
-                    data[i + 2] = val; // B
-                    data[i + 3] = 40;  // Alpha (Grain intensity)
-                }
-                noiseCtx.putImageData(imageData, 0, 0);
+        if (noiseCtx) {
+            const imageData = noiseCtx.createImageData(200, 200);
+            const data = imageData.data;
+            for (let i = 0; i < data.length; i += 4) {
+                const val = Math.random() * 255;
+                data[i] = val;
+                data[i + 1] = val;
+                data[i + 2] = val;
+                data[i + 3] = 20; // Low opacity for subtle grain
             }
-        };
+            noiseCtx.putImageData(imageData, 0, 0);
+        }
+
+        // Create pattern once
+        const noisePattern = ctx.createPattern(noiseCanvas, 'repeat');
+
+        // 2. Blob Configuration
+        // Using approximate relative positions based on user feedback
+        // Blue: Left side (-40% roughly)
+        // Purple: Right side (+150% roughly)
+        const blobs = [
+            {
+                xBase: -0.1, // Adjusted for Top-Left corner (~60% visible)
+                yBase: -0.1,
+                rBase: 0.9, // Equalized/Increased size
+                colorStart: 'rgba(52, 95, 255, 0.20)',
+                colorEnd: 'rgba(52, 95, 255, 0)',
+                speed: 0.001,
+                phase: 0
+            },
+            {
+                xBase: 1.1, // Adjusted for Bottom-Right corner (~60% visible)
+                yBase: 1.1,
+                rBase: 0.9, // Same size as Blue
+                colorStart: 'rgba(139, 92, 246, 0.20)',
+                colorEnd: 'rgba(139, 92, 246, 0)',
+                speed: 0.0015,
+                phase: 2
+            },
+        ];
 
         const resize = () => {
             width = window.innerWidth;
             height = window.innerHeight;
             canvas.width = width;
             canvas.height = height;
-            resizeNoise(width, height);
         };
+
         window.addEventListener('resize', resize);
         resize();
 
         let time = 0;
 
-        // Gradient Blobs - Sides Only (Wider & Lighter)
-        const blobs = [
-            { x: 0.0, y: 0.2, r: 0.7, color: 'rgba(52, 95, 255, 0.25)', speed: 0.002, phase: 0 },   // Deep Blue (Lighter)
-            { x: 1.0, y: 0.8, r: 0.8, color: 'rgba(139, 92, 246, 0.3)', speed: 0.003, phase: 2 },  // Purple (Lighter)
-        ];
-
         const animate = () => {
+            if (!isVisible) return;
+
+            // Clear Background
             ctx.fillStyle = '#020202';
             ctx.fillRect(0, 0, width, height);
 
             time += 0.005;
 
-            // 1. Draw Blurred Gradients
+            // Draw Blobs
+            // Use 'screen' blend mode for nice light mixing without harsh layers
+            ctx.globalCompositeOperation = 'screen';
+
             blobs.forEach(blob => {
-                // Organic movement
-                const currentX = (blob.x + Math.sin(time * blob.speed + blob.phase) * 0.05) * width; // Reduced movement range
-                const currentY = (blob.y + Math.cos(time * blob.speed * 0.8 + blob.phase) * 0.05) * height;
+                // Subtle oscillation
+                const x = (blob.xBase + Math.sin(time * blob.speed + blob.phase) * 0.05) * width;
+                const y = (blob.yBase + Math.cos(time * blob.speed * 0.8 + blob.phase) * 0.05) * height;
+                const r = Math.max(width, height) * blob.rBase;
 
-                // Strict side coverage: Use MAX dimension * factor to keep center black but wider
-                const currentR = Math.max(width, height) * (blob.r + Math.sin(time * 0.5 + blob.phase) * 0.05);
-
-                const gradient = ctx.createRadialGradient(currentX, currentY, 0, currentX, currentY, currentR);
-                gradient.addColorStop(0, blob.color);
-                gradient.addColorStop(1, 'rgba(0,0,0,0)');
+                // Radial Gradient for smooth falloff (No Banding!)
+                const gradient = ctx.createRadialGradient(x, y, 0, x, y, r);
+                gradient.addColorStop(0, blob.colorStart);
+                gradient.addColorStop(1, blob.colorEnd);
 
                 ctx.fillStyle = gradient;
-                ctx.globalCompositeOperation = 'screen'; // Blend nicely
-                ctx.arc(currentX, currentY, currentR, 0, Math.PI * 2);
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
                 ctx.fill();
             });
 
-            // 2. Overlay Noise
-            ctx.globalCompositeOperation = 'overlay';
-            ctx.fillStyle = ctx.createPattern(noiseCanvas, 'repeat') || 'transparent';
-            ctx.fillRect(0, 0, width, height);
+            // Overlay Noise
+            if (noisePattern) {
+                ctx.globalCompositeOperation = 'overlay';
+                ctx.fillStyle = noisePattern;
+                ctx.fillRect(0, 0, width, height);
+            }
 
-            // Reset
+            // Reset composite
             ctx.globalCompositeOperation = 'source-over';
 
             animationFrameId = requestAnimationFrame(animate);
         };
+
+        // Visibility Observer (Performance Optimization)
+        const observer = new IntersectionObserver(([entry]) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible && !animationFrameId) {
+                animate();
+            } else if (!isVisible && animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                // @ts-ignore
+                animationFrameId = null;
+            }
+        });
+
+        if (container) observer.observe(container);
 
         animate();
 
         return () => {
             window.removeEventListener('resize', resize);
             cancelAnimationFrame(animationFrameId);
+            observer.disconnect();
         };
     }, []);
 
     return (
-        <canvas
-            ref={canvasRef}
-            className="absolute top-0 left-0 w-full h-full bg-[#020202] z-0 pointer-events-none"
-        />
+        <div ref={containerRef} className="absolute top-0 left-0 w-full h-full z-0 pointer-events-none">
+            <canvas
+                ref={canvasRef}
+                className="w-full h-full"
+            />
+        </div>
     );
 }

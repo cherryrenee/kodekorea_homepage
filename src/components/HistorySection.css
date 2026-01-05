@@ -1,0 +1,249 @@
+/* History Section */
+.history-section {
+    padding: 6rem 0;
+    background-color: #222222;
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .history-section {
+        padding: 15rem 0 25rem;
+        /* Increased bottom padding */
+    }
+}
+
+.history-container {
+    max-width: 1400px;
+    /* Increased to match WhyKodeKorea */
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+@media (min-width: 1400px) {
+    .history-container {
+        padding: 0;
+    }
+}
+
+/* Header - Matched WhyKodeKorea */
+.history-header {
+    text-align: left;
+    margin-bottom: 4rem;
+}
+
+.history-title {
+    font-size: 2.25rem;
+    font-weight: 400;
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.history-description {
+    font-size: 1.125rem;
+    color: #94A3B8;
+    max-width: 600px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+    .history-title {
+        font-size: 3rem;
+    }
+}
+
+/* Layout Wrapper */
+.history-content-wrapper {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4rem;
+}
+
+@media (min-width: 1024px) {
+    .history-content-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        /* Restore equal columns */
+        justify-content: space-between;
+        /* Use gap for separation */
+        align-items: start;
+    }
+}
+
+/* Right Side: Timeline List */
+.history-timeline-list {
+    position: relative;
+    padding-left: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    /* Center the timeline within the right column */
+    margin: 0 auto;
+    width: 100%;
+    max-width: 400px;
+    /* border: 1px solid pink; */
+}
+
+/* Vertical Line */
+.history-timeline-line {
+    position: absolute;
+    left: 7px;
+    /* Center of dot */
+    top: 1rem;
+    bottom: 1rem;
+    width: 2px;
+    background: #404040;
+}
+
+.history-timeline-item {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+}
+
+.history-timeline-item:hover,
+.history-timeline-item.active {
+    opacity: 1;
+}
+
+.history-timeline-dot {
+    position: absolute;
+    left: -2rem;
+    left: -2.05rem;
+    /* Precise alignment */
+    top: 0.5rem;
+    width: 16px;
+    height: 16px;
+    background-color: #222222;
+    border: 2px solid #64748B;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.history-timeline-item.active .history-timeline-dot {
+    background-color: #345FFF;
+    border-color: #345FFF;
+    box-shadow: 0 0 15px rgba(52, 95, 255, 0.8);
+    transform: scale(1.3);
+}
+
+.history-timeline-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.history-list-year {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #345FFF;
+    margin-bottom: 0.25rem;
+}
+
+.history-list-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #FFFFFF;
+}
+
+
+/* Left Side: Detail Card */
+.history-preview-area {
+    position: relative;
+    min-height: 300px;
+}
+
+/* Sticky behavior for Desktop */
+@media (min-width: 1024px) {
+    .history-preview-area {
+        position: sticky;
+        top: 2rem;
+    }
+}
+
+.history-detail-card {
+    /* Colorful Blue Gradient Card */
+    background: linear-gradient(135deg, rgba(52, 95, 255, 0.15) 0%, rgba(30, 41, 59, 1) 100%);
+    border: 1px solid rgba(52, 95, 255, 0.3);
+    border-radius: 2rem;
+    padding: 3.5rem;
+    box-shadow: 0 20px 50px -10px rgba(52, 95, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.history-card-header {
+    margin-bottom: 1.5rem;
+}
+
+.history-card-year {
+    display: inline-block;
+    background: rgba(52, 95, 255, 0.1);
+    color: #345FFF;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 400;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.history-card-title {
+    font-size: 2rem;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 1.2;
+}
+
+.history-card-subtitle {
+    font-size: 1.125rem;
+    color: #D4D4D4;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #404040;
+}
+
+.history-card-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.history-card-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: #94A3B8;
+    font-size: 1.05rem;
+}
+
+.history-card-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    width: 6px;
+    height: 6px;
+    background-color: #345FFF;
+    border-radius: 50%;
+}
+
+/* Animations */
+.fade-in-up {
+    animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
