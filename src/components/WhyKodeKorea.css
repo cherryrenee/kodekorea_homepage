@@ -6,20 +6,25 @@
 }
 
 .why-zigzag-container {
-  max-width: 1400px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 2rem;
 }
 
+@media (min-width: 1024px) {
+  .why-zigzag-container {
+    padding: 0;
+  }
+}
+
 /* Header */
 .why-zigzag-header {
-  text-align: center;
+  text-align: left;
   margin-bottom: 8rem;
 }
 
 .why-zigzag-title {
   font-size: 3rem;
-  font-weight: 800;
   color: #FFFFFF;
   margin-bottom: 1rem;
   letter-spacing: -0.02em;

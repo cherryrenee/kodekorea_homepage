@@ -14,13 +14,12 @@
 }
 
 .history-container {
-    max-width: 1400px;
-    /* Increased to match WhyKodeKorea */
+    max-width: 1280px;
     margin: 0 auto;
     padding: 0 1.5rem;
 }
 
-@media (min-width: 1400px) {
+@media (min-width: 1024px) {
     .history-container {
         padding: 0;
     }
@@ -34,7 +33,6 @@
 
 .history-title {
     font-size: 2.25rem;
-    font-weight: 400;
     color: #FFFFFF;
     margin-bottom: 1rem;
     letter-spacing: -0.02em;

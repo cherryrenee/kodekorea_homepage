@@ -9,7 +9,7 @@ export function DifferenceSection() {
             <div className="diff-container">
                 <div className="diff-header">
                     <h2 className="diff-headline">
-                        CodeKorea <span className="diff-highlight">Difference</span>
+                        KodeKorea <span className="diff-highlight">Difference</span>
                     </h2>
                     <p className="diff-subtitle">
                         단순한 교육기관이 아닙니다. 개발자로 다시 태어나는 인큐베이터입니다.

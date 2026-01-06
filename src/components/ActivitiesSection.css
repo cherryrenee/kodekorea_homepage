@@ -12,16 +12,16 @@
 }
 
 .about-container {
-  max-width: 1400px;
-  /* Increased Max Width */
+  max-width: 1280px;
+  /* Adjusted for Desktop alignment */
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-@media (min-width: 1400px) {
+@media (min-width: 1024px) {
   .about-container {
     padding: 0;
-    /* Full Width on Large Screens */
+    /* Full Width on Desktop */
   }
 }
 
@@ -41,7 +41,7 @@
   position: relative;
   /* CRITICAL: No z-index here to allow interleaving */
   z-index: auto;
-  margin-bottom: -5px;
+  margin-bottom: -4px;
   /* Pull content up to overlap tabs */
   padding-bottom: 2px;
   /* Prevent clipping of active tab shadow/bottom */
@@ -78,7 +78,7 @@
 
   /* CRITICAL: Sit BEHIND the folder content */
   z-index: 1;
-  top: 4px;
+  top: 0px;
   /* Push down slightly to look "behind" */
 }
 
@@ -115,7 +115,7 @@
   /* CRITICAL: Sit IN FRONT of folder content */
   z-index: 20 !important;
   box-shadow: none;
-  top: 4px;
+  top: 0px;
   /* Move DOWN to overlap content border */
 
   /* The Border Look */
@@ -192,17 +192,20 @@
   }
 }
 
-/* Colored Top Border for Content */
+/* Colored Top Border & Subtle Gradient Background */
 .folder-content.theme-blue {
   border-top: 4px solid #345FFF;
+  background: linear-gradient(145deg, #1E1E1E 60%, rgba(52, 95, 255, 0.15));
 }
 
 .folder-content.theme-purple {
   border-top: 4px solid #A855F7;
+  background: linear-gradient(145deg, #1E1E1E 60%, rgba(168, 85, 247, 0.15));
 }
 
 .folder-content.theme-green {
   border-top: 4px solid #10B981;
+  background: linear-gradient(145deg, #1E1E1E 60%, rgba(16, 185, 129, 0.15));
 }
 
 /* Remove old leftover active classes if any */
@@ -285,7 +288,7 @@
 /* Header Typography Fix */
 .about-title {
   font-size: 2.25rem;
-  font-weight: 700;
+  /* font-weight: 700; Removed for standardization */
   color: #FFFFFF;
   margin-bottom: 1rem;
   letter-spacing: -0.02em;

@@ -24,10 +24,15 @@
 
 .reviews-title {
   font-size: 2.5rem;
-  font-weight: 700;
   margin-bottom: 1rem;
   color: #FFFFFF;
   line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .reviews-title {
+    font-size: 3rem;
+  }
 }
 
 .reviews-highlight {

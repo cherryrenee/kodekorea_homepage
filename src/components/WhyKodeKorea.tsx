@@ -56,7 +56,8 @@ export function WhyKodeKorea() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            단순한 교육을 넘어, 개발자 커리어의 시작을 함께합니다.
+            코드코리아는 ‘사라지는 PoC’가 아니라, 조직 안에 남는 DX 자산을 만드는 AI·데이터·DX 교육 & 워크숍 파트너입니다.
+
           </motion.p>
         </div>
 
