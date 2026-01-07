@@ -39,8 +39,13 @@
 .why-zigzag-content {
   display: flex;
   flex-direction: column;
-  gap: 8rem;
-  /* Large vertical spacing between features */
+  gap: 12rem;
+}
+
+@media (min-width: 1024px) {
+  .why-zigzag-content {
+    gap: 25rem;
+  }
 }
 
 .why-feature-row {
@@ -76,12 +81,10 @@
   letter-spacing: 0.1em;
   padding: 0.6rem 1.2rem;
   border: 1px solid currentColor;
-  /* Uses color from inline style */
   border-radius: 99px;
-  margin-bottom: 2rem;
+  margin-bottom: 5rem;
   background: rgba(52, 95, 255, 0.1);
   /* Blue background tint */
-  box-shadow: 0 0 15px rgba(52, 95, 255, 0.4);
   /* External Glow */
   border-color: #345FFF !important;
   /* Force Blue Border */
@@ -91,18 +94,26 @@
 
 .why-feature-title {
   font-size: 2.5rem;
-  font-weight: 700;
   color: #FFFFFF;
   margin-bottom: 1.5rem;
   line-height: 1.2;
 }
 
+.why-feature-title span {
+  display: block;
+}
+
 .why-feature-desc {
-  font-size: 1.125rem;
-  color: #94A3B8;
+  font-size: 1.35rem;
+  /* Larger for better readability without button */
+  color: #a0a0a0;
+  /* Slightly lighter grey */
   line-height: 1.7;
-  margin-bottom: 2.5rem;
+  margin-bottom: 0;
+  /* Remove bottom margin since button is gone */
   white-space: pre-line;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .why-feature-link {

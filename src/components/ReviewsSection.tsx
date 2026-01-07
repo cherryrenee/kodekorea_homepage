@@ -72,10 +72,10 @@ export function ReviewsSection() {
         <div className="reviews-header-row">
           <div className="reviews-header-text">
             <h2 className="reviews-title">
-              Partners Trust <span className="reviews-highlight">CodeKorea</span>
+              믿을 수 있는 <span className="reviews-highlight">코드코리아 교육생의 후기</span>
             </h2>
             <p className="reviews-desc">
-              대학, 기업, 그리고 해커톤까지.<br className="md:hidden" />파트너들이 증명하는 교육의 가치입니다.
+              대학, 기업, 그리고 해커톤까지.파트너들이 증명하는 교육의 가치입니다.
             </p>
           </div>
 
@@ -106,11 +106,6 @@ export function ReviewsSection() {
                   <div className="review-type-badge-small">
                     {review.icon}
                     <span>{review.type}</span>
-                  </div>
-                  <div className="review-stars-row">
-                    {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="star-icon-small" fill="currentColor" />
-                    ))}
                   </div>
                 </div>
 

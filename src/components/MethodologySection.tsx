@@ -56,7 +56,7 @@ export function MethodologySection() {
                 {/* Header */}
                 <div className="method-header">
                     <h2 className="method-title">
-                        Select Your <span className="method-highlight">Mode</span>
+                        다양한 <span className="method-highlight">교육형태</span>
                     </h2>
                     <p className="method-desc">
                         가장 편안하고 효율적인 성장의 방식을 선택하세요.

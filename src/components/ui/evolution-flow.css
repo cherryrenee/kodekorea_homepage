@@ -1,0 +1,220 @@
+.evolution-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  /* Further increased */
+  /* Ensure enough height for animation */
+  background-color: #050505;
+  display: flex;
+  align-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* overflow: hidden; Removed to allow cursor visibility */
+  font-family: system-ui, -apple-system, sans-serif;
+  color: white;
+  border-radius: 1rem;
+  /* Match card radius */
+  padding-bottom: 20px;
+  /* Push content UP visually */
+}
+
+/* 배경 효과 */
+.background-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.center-glow {
+  display: none !important;
+}
+
+.grid-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  /* Slightly visible */
+  background-image: linear-gradient(to right, rgba(52, 95, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 95, 255, 0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.top-gradient {
+  display: none !important;
+}
+
+/* 컨텐츠 래퍼 */
+.content-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 672px;
+  padding: 0 24px;
+}
+
+.messages-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  top: -60px;
+  /* Explicitly move messages UP */
+}
+
+/* 메시지 스타일 */
+.message {
+  padding: 16px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  max-width: 80%;
+}
+
+.customer-message {
+  align-self: flex-start;
+  background-color: rgba(30, 30, 35, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom-left-radius: 0;
+}
+
+.kodekorea-message {
+  align-self: flex-end;
+  background-color: rgba(52, 95, 255, 0.2);
+  border: 1px solid rgba(52, 95, 255, 0.3);
+  border-bottom-right-radius: 0;
+  box-shadow: 0 0 20px rgba(52, 95, 255, 0.2);
+}
+
+.message-text {
+  font-size: 14px;
+  color: #d1d5db;
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+.kodekorea-text {
+  color: #bfdbfe;
+}
+
+/* 변신하는 박스 */
+.morphing-box {
+  align-self: flex-start;
+  background-color: rgba(30, 30, 35, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px) !important;
+  /* Reduced from 0.2 to reduce glow appearance */
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+/* 웹사이트 헤더 */
+.website-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  /* Reduced opacity */
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.window-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.window-button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.window-button.red {
+  background-color: rgba(239, 68, 68, 0.6);
+}
+
+.window-button.yellow {
+  background-color: rgba(234, 179, 8, 0.6);
+}
+
+.window-button.green {
+  background-color: rgba(34, 197, 94, 0.6);
+}
+
+.website-title {
+  font-size: 10px;
+  color: #6b7280;
+  font-family: ui-monospace, monospace;
+}
+
+/* 웹사이트 컨텐츠 */
+.website-content {
+  padding: 24px;
+  position: relative;
+}
+
+.website-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title-line {
+  height: 16px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.hero-section {
+  height: 96px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.01) !important;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.03) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* 버튼 영역 */
+.button-area {
+  padding-top: 32px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.cta-button {
+  padding: 12px 24px;
+  background-color: #345fff;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: none !important;
+  /* Removed glow effect */
+  transition: background-color 0.2s;
+}
+
+.cta-button:hover {
+  background-color: #4a6fff;
+}
+
+/* 마우스 커서 */
+/* 마우스 커서 (Evolution전용) */
+.cursor-evo {
+  position: absolute;
+  /* bottom/right는 인라인 스타일이나 TSX에서 제어 중이지만, 필요하다면 여기서도 기준점 잡기 가능 */
+  z-index: 50;
+  pointer-events: none;
+  /* filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)); Removed to match Vibe style */
+}
+
+.cursor-evo svg {
+  fill: white !important;
+  stroke: white !important;
+  color: white !important;
+}

@@ -1,0 +1,422 @@
+/* EvolutionFlow Styles for VibeAutomationFlow */
+.automation-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  background-color: #050505;
+  /* EvolutionFlow Background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #ffffff;
+  border-radius: 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* EvolutionFlow Background Effects */
+.background-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.center-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 600px;
+  background-color: rgba(52, 95, 255, 0.08);
+  /* EvolutionFlow Glow */
+  border-radius: 50%;
+  filter: blur(150px);
+}
+
+.grid-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  /* Unified Opacity */
+  background-image: linear-gradient(to right, rgba(52, 95, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 95, 255, 0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.top-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(52, 95, 255, 0.05), transparent, transparent);
+}
+
+/* Original Layout Wrapper */
+.stage-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  padding-bottom: 80px;
+  /* Push content UP visually */
+  margin-top: -40px;
+  /* Lift wrapper */
+}
+
+/* EvolutionFlow Glass Style - Applied to Vibe Modules */
+.search-module {
+  width: 100%;
+  max-width: 600px;
+  background-color: rgba(255, 255, 255, 0.05);
+  /* EvolutionFlow Window BG */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 32px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.module-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #bfdbfe;
+  /* EvolutionFlow Text Color */
+  margin-bottom: 24px;
+  font-family: ui-monospace, monospace;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* Add spacing between input and button */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  /* Thinner border */
+  padding-bottom: 12px;
+}
+
+.search-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  /* white-space: nowrap; Removed to allow wrapping */
+  /* overflow: hidden; Removed */
+  /* text-overflow: ellipsis; Removed */
+  /* max-width: 90%; Removed */
+  /* Ensure space for button */
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 18px;
+  background: #345FFF;
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+.send-icon-btn {
+  padding: 10px;
+  border-radius: 50%;
+  /* Circle button like window buttons */
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* Code Module - EvolutionFlow Window Style */
+.code-module {
+  width: 100%;
+  max-width: 580px;
+  max-height: 480px;
+  /* Expanded height */
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Bottom Fade Effect */
+.code-module::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, rgba(5, 5, 5, 0.9));
+  pointer-events: none;
+}
+
+/* Syntax Highlighting */
+.token-kw {
+  color: #c47fd5;
+}
+
+/* Purple/Pink */
+.token-fn {
+  color: #61afef;
+}
+
+/* Blue */
+.token-str {
+  color: #98c379;
+}
+
+/* Green */
+.token-obj {
+  color: #e5c07b;
+}
+
+/* Yellow/Orange */
+.token-comment {
+  color: #5c6370;
+  font-style: italic;
+}
+
+.window-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dot-group {
+  display: flex;
+  gap: 6px;
+}
+
+.dot-group span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-group span:nth-child(1) {
+  background-color: rgba(239, 68, 68, 0.6);
+}
+
+/* Red */
+.dot-group span:nth-child(2) {
+  background-color: rgba(234, 179, 8, 0.6);
+}
+
+/* Yellow */
+.dot-group span:nth-child(3) {
+  background-color: rgba(34, 197, 94, 0.6);
+}
+
+/* Green */
+
+.filename {
+  font-size: 10px;
+  color: #6b7280;
+  font-family: ui-monospace, monospace;
+}
+
+.code-display {
+  padding: 24px;
+  font-family: ui-monospace, 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #bfdbfe;
+}
+
+/* Message Module */
+.message-module {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.email-card {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  color: #e5e7eb;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.email-header {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.email-content {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d1d5db;
+}
+
+.highlight-target {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.underline-anim::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: #60a5fa;
+  animation: drawLine 1s forwards 1.5s;
+}
+
+.analysis-scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(52, 95, 255, 0.1), transparent);
+}
+
+/* Calendar Module */
+.calendar-module {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  height: 300px;
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.cal-grid {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.cal-sidebar {
+  width: 40px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.cal-main {
+  flex: 1;
+  padding: 24px;
+}
+
+.cal-header {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  color: #6b7280;
+}
+
+.event-block {
+  background: rgba(52, 95, 255, 0.15);
+  border-left: 3px solid #345FFF;
+  padding: 12px 16px;
+  border-radius: 0 4px 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.event-time {
+  font-size: 11px;
+  color: #60a5fa;
+  font-weight: bold;
+}
+
+.event-title {
+  font-size: 13px;
+  color: #f3f4f6;
+}
+
+/* 3D Stack */
+.stack-3d-view {
+  perspective: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+
+.layers-container {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  transform-style: preserve-3d;
+}
+
+.glass-plate {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transform-style: preserve-3d;
+  color: #bfdbfe;
+}
+
+.plate-top {
+  background: rgba(52, 95, 255, 0.08);
+  border-color: rgba(52, 95, 255, 0.2);
+  color: white;
+}
+
+.final-tagline {
+  margin-top: 15vh;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f3f4f6;
+  text-align: center;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes drawLine {
+  to {
+    width: 100%;
+  }
+}
