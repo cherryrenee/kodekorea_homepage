@@ -6,14 +6,14 @@ import './ReviewsSection.css';
 const REVIEWS = [
   {
     id: 1,
-    name: "김철수 교수",
+    name: "강** 학생",
     role: "OO대학교 컴퓨터공학과",
     type: "University",
     icon: <GraduationCap className="w-5 h-5" />,
     rating: 5,
-    quote: "이론 교육의 한계를\n완벽하게 보완해주었습니다.",
-    description: "학교 커리큘럼에서 다루기 힘든 최신 프레임워크와 협업 툴(Jira, Slack)을 체계적으로 학습시켜주어, 학생들이 졸업 프로젝트에서 놀라운 성과를 보여주었습니다.",
-    tags: ["전공 심화", "실무 연계", "졸업작품 멘토링"]
+    quote: "강의가 끝난 뒤에는 막연함이 아닌, '혼자서도 할 수 있다'는 실질적인 자신감이 남습니다.",
+    description: "군더더기 없는 설명 뒤에 바로 실습이 이어지니까 흐름이 끊기지 않고 이해가 정말 잘 됐어요. 그냥 코드만 따라 치는 게 아니라 왜 이렇게 되는지 원리부터 자연스럽게 깨우치게 해줘서 좋았고, 다 듣고 나니 이제는 혼자서도 충분히 해볼 수 있겠다는 자신감이 확실히 생겼습니다.",
+    tags: ["실습", "실무 연계", "졸업작품 멘토링"]
   },
   {
     id: 2,
@@ -72,7 +72,7 @@ export function ReviewsSection() {
         <div className="reviews-header-row">
           <div className="reviews-header-text">
             <h2 className="reviews-title">
-              믿을 수 있는 <span className="reviews-highlight">코드코리아 교육생의 후기</span>
+              신뢰할 수 있는 <span className="reviews-highlight">코드코리아 교육생의 후기</span>
             </h2>
             <p className="reviews-desc">
               대학, 기업, 그리고 해커톤까지.파트너들이 증명하는 교육의 가치입니다.
