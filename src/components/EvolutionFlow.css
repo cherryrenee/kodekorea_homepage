@@ -1,13 +1,19 @@
 .evolution-container {
   position: relative;
-  min-height: 100vh;
+  height: 100%;
+  min-height: 0;
   background-color: #050505;
   display: flex;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  font-family: system-ui, -apple-system, sans-serif;
-  color: white;
+  /* center vertically by default */
+}
+
+@media (max-width: 1024px) {
+  .evolution-container {
+    align-items: flex-start;
+    padding-top: 4rem;
+    /* Adjust this to move up/down */
+  }
 }
 
 /* 배경 효과 */
@@ -40,6 +46,27 @@
   width: 100%;
   max-width: 672px;
   padding: 0 24px;
+}
+
+@media (max-width: 1024px) {
+  .content-wrapper {
+    transform: scale(0.5);
+    transform-origin: center center;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    margin-top: 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-wrapper {
+    transform: scale(0.45);
+    margin-left: -10px;
+    position: relative;
+    top: -120px;
+  }
 }
 
 .messages-container {

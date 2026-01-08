@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
+import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram, Leaf } from 'lucide-react';
 import './Footer.css';
 
 const logoSrc = '/kodekorealogo.png';
@@ -26,10 +26,9 @@ export function Footer() {
               )}
             </div>
             <p className="footer-brand-description">
-              Empowering the next generation of tech professionals
             </p>
           </div>
-          
+
           {/* Contact Info */}
           <div className="footer-contact">
             <div className="footer-contact-grid">
@@ -42,7 +41,7 @@ export function Footer() {
                   <div className="footer-contact-value">seongho.cho@kodekorea.kr</div>
                 </div>
               </div>
-              
+
               <div className="footer-contact-item">
                 <div className="footer-contact-icon-wrapper">
                   <Phone className="footer-contact-icon" />
@@ -52,7 +51,7 @@ export function Footer() {
                   <div className="footer-contact-value">010-</div>
                 </div>
               </div>
-              
+
               <div className="footer-contact-item">
                 <div className="footer-contact-icon-wrapper">
                   <MapPin className="footer-contact-icon" />
@@ -65,23 +64,17 @@ export function Footer() {
             </div>
           </div>
         </div>
-        
+
         {/* Social Icons */}
         <div className="footer-social">
-          <button className="footer-social-button">
-            <Facebook className="footer-social-icon" />
-          </button>
-          <button className="footer-social-button">
-            <Twitter className="footer-social-icon" />
-          </button>
-          <button className="footer-social-button">
-            <Linkedin className="footer-social-icon" />
-          </button>
-          <button className="footer-social-button">
+          <a href="https://www.inflearn.com" target="_blank" rel="noopener noreferrer" className="footer-social-button" aria-label="Inflearn">
+            <Leaf className="footer-social-icon" />
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="footer-social-button" aria-label="Instagram">
             <Instagram className="footer-social-icon" />
-          </button>
+          </a>
         </div>
-        
+
         {/* Copyright */}
         <div className="footer-copyright">
           © 2024 KODE KOREA. All rights reserved.

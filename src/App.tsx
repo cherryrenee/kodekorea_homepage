@@ -1,36 +1,15 @@
 import React from 'react';
-import { NavigationSection } from './components/NavigationSection';
-import { BottomUpHero } from './components/BottomUpHero';
-import { TractionSection } from './components/TractionSection';
-import { WhyKodeKorea } from './components/WhyKodeKorea';
-import { HistorySection } from './components/HistorySection';
-import { ActivitiesSection } from './components/ActivitiesSection';
-import { DifferenceSection } from './components/DifferenceSection';
-import { MethodologySection } from './components/MethodologySection';
-import { ReviewsSection } from './components/ReviewsSection';
-import { Footer } from './components/Footer';
-import { ChatWidget } from './components/ChatWidget';
-import { BackgroundEffect } from './components/BackgroundEffect';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { LandingPage } from './pages/LandingPage';
+import { AdminChat } from './pages/AdminChat';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-background w-full">
-      <NavigationSection />
-
-      {/* Wrapper to share background between Hero and Stats */}
-      <div className="hero-stats-wrapper relative">
-        <BackgroundEffect />
-        <BottomUpHero />
-        <TractionSection />
-      </div>
-      <WhyKodeKorea />
-      <HistorySection />
-      <ActivitiesSection />
-      <DifferenceSection />
-      <MethodologySection />
-      <ReviewsSection />
-      <Footer />
-      <ChatWidget />
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/admin/chat" element={<AdminChat />} />
+      </Routes>
+    </Router>
   );
 }

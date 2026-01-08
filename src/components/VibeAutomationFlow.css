@@ -15,6 +15,13 @@
   font-family: system-ui, -apple-system, sans-serif;
 }
 
+@media (max-width: 1024px) {
+  .automation-container {
+    align-items: flex-start;
+    padding-top: 4rem;
+  }
+}
+
 /* EvolutionFlow Background Effects */
 .background-wrapper {
   position: absolute;
@@ -65,6 +72,23 @@
   /* Push content UP visually */
   margin-top: -40px;
   /* Lift wrapper */
+}
+
+@media (max-width: 1024px) {
+  .stage-wrapper {
+    transform-origin: center center;
+    position: relative;
+    margin-top: -50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stage-wrapper {
+    transform: scale(0.45);
+    margin-left: -10px;
+    position: relative;
+    top: -100px;
+  }
 }
 
 /* EvolutionFlow Glass Style - Applied to Vibe Modules */

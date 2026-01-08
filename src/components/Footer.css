@@ -1,7 +1,7 @@
 /* Footer */
 .footer {
   background-color: #0F172A;
-  padding: 3rem 0;
+  padding: 8rem 0;
 }
 
 .footer-container {
@@ -177,7 +177,7 @@
   height: 2.5rem;
   border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.1);
-  transition: background-color 0.15s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -188,6 +188,8 @@
 
 .footer-social-button:hover {
   background-color: #345FFF;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(52, 95, 255, 0.4);
 }
 
 @media (min-width: 768px) {

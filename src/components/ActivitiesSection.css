@@ -34,7 +34,7 @@
 .folder-tabs {
   display: flex;
   gap: 0;
-  padding-left: 1rem;
+  padding-left: 1.5rem;
   overflow-x: auto;
   scrollbar-width: none;
   /* Hide scrollbar */
@@ -57,9 +57,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 1rem 2rem;
-  flex: 1;
-  min-width: fit-content;
+  padding: 1rem 0;
+  width: 28%;
+  flex: 0 0 28%;
+  /* Uniform but narrower than 33% */
   background-color: #1A1A1A;
   /* Darker, inactive */
   color: #64748B;
@@ -67,18 +68,18 @@
   /* Subtle border */
   border-bottom: none;
   border-radius: 1rem 1rem 0 0;
-  font-size: 1rem;
+  font-size: 0.9rem;
+  /* Mobile Default Font */
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
   position: relative;
-  margin-right: -10px;
-  /* Overlap horizontally */
+  margin-right: 0;
 
   /* CRITICAL: Sit BEHIND the folder content */
   z-index: 1;
-  top: 0px;
+  top: 5px;
   /* Push down slightly to look "behind" */
 }
 
@@ -89,11 +90,15 @@
 
   .folder-tab {
     flex: initial;
+    width: auto;
+    /* Reset width overriding mobile */
+    min-width: fit-content;
     padding: 1.25rem 3rem;
     font-size: 1.25rem;
+    /* Desktop Font Size */
     border-radius: 1.5rem 1.5rem 0 0;
     justify-content: flex-start;
-    margin-right: -20px;
+    margin-right: 0;
   }
 }
 
@@ -115,7 +120,7 @@
   /* CRITICAL: Sit IN FRONT of folder content */
   z-index: 20 !important;
   box-shadow: none;
-  top: 0px;
+  top: 5px;
   /* Move DOWN to overlap content border */
 
   /* The Border Look */
@@ -129,17 +134,17 @@
 
   /* Compensate for border width in padding */
   padding-top: calc(1rem - 4px);
-  padding-left: calc(2rem - 4px);
-  padding-right: calc(2rem - 4px);
+  padding-left: calc(0 - 4px);
+  padding-right: calc(0 - 4px);
 }
 
 @media (min-width: 1024px) {
   .folder-tab.active {
-    padding-top: calc(1.25rem - 4px);
+    padding-top: 1.25rem;
     padding-left: calc(3rem - 4px);
     padding-right: calc(3rem - 4px);
     padding-bottom: 1.5rem;
-    top: 4px;
+    top: 5px;
     /* Ensure desktop overlap is correct */
   }
 }
@@ -267,7 +272,7 @@
   .activity-grid {
     grid-template-columns: 1.2fr 1fr;
     gap: 6rem;
-    align-items: center;
+    align-items: start;
   }
 }
 
@@ -297,7 +302,8 @@
 .about-subtitle {
   font-size: 1.125rem;
   color: #94A3B8;
-  max-width: 600px;
+  /* max-width: 600px; Removed to allow single line */
+  max-width: 100%;
   margin: 0;
   line-height: 1.6;
 }
@@ -355,13 +361,18 @@
   /* Keep header padded */
 }
 
+@media (min-width: 1024px) {
+  .about-header {
+    padding: 0;
+  }
+}
+
 .curriculum-title {
   font-size: 1.5rem;
   color: #FFFFFF;
   margin-bottom: 2rem;
   padding-bottom: 0;
   border-bottom: none;
-  font-weight: 700;
 }
 
 .curriculum-list {

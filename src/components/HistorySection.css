@@ -98,7 +98,7 @@
 .history-timeline-item {
     position: relative;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.5s ease-out;
     opacity: 0.5;
 }
 
@@ -118,7 +118,7 @@
     background-color: #222222;
     border: 2px solid #64748B;
     border-radius: 50%;
-    transition: all 0.3s ease;
+    transition: all 0.5s ease-out;
     z-index: 2;
 }
 
@@ -169,7 +169,7 @@
     border-radius: 2rem;
     padding: 3.5rem;
     box-shadow: 0 20px 50px -10px rgba(52, 95, 255, 0.15);
-    transition: all 0.3s ease;
+    transition: all 0.5s ease-out;
 }
 
 .history-card-header {
@@ -231,7 +231,7 @@
 
 /* Animations */
 .fade-in-up {
-    animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: fadeInUp 0.7s ease-out forwards;
 }
 
 @keyframes fadeInUp {

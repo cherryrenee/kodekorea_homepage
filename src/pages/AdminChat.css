@@ -1,0 +1,281 @@
+/* Admin Chat Layout */
+.admin-container {
+    display: flex;
+    height: 100vh;
+    background-color: #0F172A;
+    color: white;
+    /* Default global text color */
+    font-family: inherit;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: 20rem;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, rgba(52, 95, 255, 0.1), rgba(30, 64, 175, 0.1));
+    font-size: 1.125rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+    /* Forced white */
+}
+
+.admin-session-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.admin-session-item {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #E2E8F0;
+    /* Light gray for non-active */
+}
+
+.admin-session-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.admin-session-item.active {
+    background-color: rgba(52, 95, 255, 0.15);
+    border-left: 4px solid #345FFF;
+    color: white;
+    /* Active item white */
+}
+
+/* Main Chat Area */
+.admin-chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at top right, rgba(52, 95, 255, 0.05), transparent 40%);
+    color: white;
+}
+
+.admin-chat-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white !important;
+    /* Force white */
+}
+
+.admin-chat-header * {
+    color: white !important;
+    /* Force all children white */
+}
+
+.admin-messages {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.admin-input-area {
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.9);
+}
+
+/* Message Bubbles */
+.admin-message {
+    max-width: 60%;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    position: relative;
+    color: white !important;
+    /* Force message text white */
+}
+
+.admin-message * {
+    color: white !important;
+}
+
+.admin-message.user {
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #E2E8F0 !important;
+    /* Slightly off-white for user messages */
+    border-bottom-left-radius: 0.25rem;
+}
+
+.admin-message.user * {
+    color: #E2E8F0 !important;
+}
+
+.admin-message.admin {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #345FFF, #1E40AF);
+    color: white !important;
+    border-bottom-right-radius: 0.25rem;
+    box-shadow: 0 4px 12px rgba(52, 95, 255, 0.2);
+}
+
+/* Login Screen */
+.admin-login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0F172A;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(52, 95, 255, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(37, 99, 235, 0.1) 0%, transparent 40%);
+    color: white;
+}
+
+.admin-login-box {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    width: 100%;
+    max-width: 24rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    color: white !important;
+    /* Force all text inside to white */
+}
+
+.admin-login-box h2 {
+    color: white !important;
+    /* Specifically force h2 white */
+}
+
+.admin-login-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    color: white !important;
+    /* Force white text */
+    margin-bottom: 1rem;
+    transition: all 0.2s;
+}
+
+.admin-login-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.admin-login-input:focus {
+    border-color: #345FFF;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(52, 95, 255, 0.2);
+}
+
+.admin-btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, #345FFF, #1E40AF);
+    color: white !important;
+    /* Force white */
+    font-weight: 600;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.admin-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 15px -3px rgba(52, 95, 255, 0.3);
+}
+
+/* Admin Chat Input Field */
+.admin-input-area form {
+    width: 100%;
+    display: flex;
+    /* Ensure flex is active */
+    gap: 1rem;
+}
+
+.admin-input-area input {
+    background-color: rgba(0, 0, 0, 0.3);
+    color: white !important;
+    padding: 1rem 1.25rem !important;
+    flex: 1;
+    /* Smart width */
+    min-width: 0;
+}
+
+.admin-send-btn {
+    background: #2563EB;
+    color: white !important;
+    /* Force white */
+    border: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.admin-send-btn * {
+    color: white !important;
+    /* Force children (icon) white */
+}
+
+.admin-send-btn:hover {
+    background: #1D4ED8;
+    transform: translateY(-1px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Unread Indicators */
+.admin-badge-new {
+    background-color: #EF4444 !important;
+    /* Force Red */
+    color: white !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    /* Animation removed as requested */
+}
+
+.admin-dot-new {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: #EF4444 !important;
+    /* Force Red */
+    border-radius: 50%;
+    /* Animation removed as requested */
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}

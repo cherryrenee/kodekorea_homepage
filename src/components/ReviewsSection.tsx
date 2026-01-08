@@ -75,7 +75,7 @@ export function ReviewsSection() {
               신뢰할 수 있는 <span className="reviews-highlight">코드코리아 교육생의 후기</span>
             </h2>
             <p className="reviews-desc">
-              대학, 기업, 그리고 해커톤까지.파트너들이 증명하는 교육의 가치입니다.
+              파트너들이 증명하는 교육의 가치입니다.
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export function ReviewsSection() {
                 className="review-horizontal-card"
                 initial={{ opacity: 0, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <div className="review-card-sidebar">

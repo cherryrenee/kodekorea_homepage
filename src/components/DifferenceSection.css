@@ -1,6 +1,6 @@
 /* Difference Section - Bento Grid */
 .diff-section {
-    padding: 8rem 0;
+    padding: 8rem 0 16rem 0;
     background-color: #222222;
     overflow: hidden;
 }
@@ -37,7 +37,8 @@
 .diff-subtitle {
     font-size: 1.125rem;
     color: #A3A3A3;
-    max-width: 600px;
+    /* max-width: 600px; Removed to allow single line */
+    max-width: 100%;
     margin: 0;
 }
 
@@ -132,11 +133,19 @@
 /* Typography */
 .bento-title {
     font-size: 2rem;
-    font-weight: 700;
     color: #FFFFFF;
     margin-top: 2rem;
     margin-bottom: 1rem;
     line-height: 1.2;
+    white-space: normal;
+    /* No forced breaks on mobile */
+}
+
+@media (min-width: 1024px) {
+    .bento-title {
+        white-space: pre-line;
+        /* Line breaks on desktop */
+    }
 }
 
 .bento-desc {
@@ -242,7 +251,7 @@
 }
 
 .bento-text-group {
-    max-width: 50%;
+    max-width: 100%;
     z-index: 10;
 }
 
@@ -257,6 +266,10 @@
 @media (min-width: 768px) {
     .bento-graphic-network {
         display: block;
+    }
+
+    .bento-text-group {
+        max-width: 50%;
     }
 }
 

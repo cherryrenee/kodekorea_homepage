@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import './HistorySection.css';
 
 interface HistoryItem {
@@ -10,33 +11,69 @@ interface HistoryItem {
 
 const HISTORY_DATA: HistoryItem[] = [
     {
-        year: '2024',
-        title: '도약과 확장',
+        year: '2017',
+        title: '코드코리아 설립',
         description: '전국 단위 교육 네트워크 구축 및 파트너십 강화',
         items: [
-            '부산광역시 SW 전문 인력 양성 사업 선정',
-            '전국 5개 대학 파트너십 체결',
-            '교육생 누적 5,000명 돌파'
+            '3월 코드코리아 설립',
+            '5월 IoT 재능나눔 - 부산대',
+            '10월 SW 멘토링 - 부산지역 학교'
         ]
     },
     {
-        year: '2023',
+        year: '2018',
         title: '교육 고도화',
         description: '현업 맞춤형 커리큘럼 완성 및 성과 달성',
         items: [
-            '기업 맞춤형 프로젝트 PBL 과정 신설',
-            'K-Digital Training 우수 훈련 기관 선정',
-            '취업률 85% 달성'
+            '2022.08 부산 E-sports 데이터분석 심화과정 - 부산정보산업진흥원',
+            '2022.11 부산대과학영재교육원 PBL 해커톤 사전교육 - 부산대과학영재교육원'
+        ]
+    },
+    {
+        year: '2019',
+        title: '교육 고도화',
+        description: '현업 맞춤형 커리큘럼 완성 및 성과 달성',
+        items: [
+            '2022.08 부산 E-sports 데이터분석 심화과정 - 부산정보산업진흥원',
+            '2022.11 부산대과학영재교육원 PBL 해커톤 사전교육 - 부산대과학영재교육원'
+        ]
+    },
+    {
+        year: '2020',
+        title: '교육 고도화',
+        description: '현업 맞춤형 커리큘럼 완성 및 성과 달성',
+        items: [
+            '2022.08 부산 E-sports 데이터분석 심화과정 - 부산정보산업진흥원',
+            '2022.11 부산대과학영재교육원 PBL 해커톤 사전교육 - 부산대과학영재교육원'
+        ]
+    },
+    {
+        year: '2021',
+        title: '교육 고도화',
+        description: '현업 맞춤형 커리큘럼 완성 및 성과 달성',
+        items: [
+            '2022.08 부산 E-sports 데이터분석 심화과정 - 부산정보산업진흥원',
+            '2022.11 부산대과학영재교육원 PBL 해커톤 사전교육 - 부산대과학영재교육원'
         ]
     },
     {
         year: '2022',
+        title: '교육 고도화',
+        description: '현업 맞춤형 커리큘럼 완성 및 성과 달성',
+        items: [
+            '2022.08 부산 E-sports 데이터분석 심화과정 - 부산정보산업진흥원',
+            '2022.11 부산대과학영재교육원 PBL 해커톤 사전교육 - 부산대과학영재교육원'
+        ]
+    },
+    {
+        year: '2025',
         title: '코드코리아 설립',
         description: '디지털 인재 양성의 첫걸음',
         items: [
-            '코드코리아 법인 설립',
-            '부산 IT 교육 센터 개소',
-            '제1기 붓캠프(Bootcamp) 런칭'
+            '2025.02 AI IoT 메이커톤 (멘토·심사) - 진주·경상·부경대·부산대',
+            '2025.03 FrontEnd, DB, DataScience, GrowthHacking 강사 - 부산예일직업전문학교',
+            '2025.06 생성형 AI 활용 웹 개발 교육 - 동아대학교',
+            '2025.06 2025 SW교육강사 양성프로그램 - 동아대학교'
         ]
     }
 ];
@@ -49,13 +86,33 @@ export function HistorySection() {
             <div className="history-container">
                 {/* Header - Matched WhyKodeKorea Style */}
                 <div className="history-header">
-                    <h2 className="history-title">코드코리아 발자취</h2>
-                    <p className="history-description">
+                    <motion.h2
+                        className="history-title"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: false }}
+                        transition={{ duration: 0.6 }}
+                    >
+                        코드코리아 발자취
+                    </motion.h2>
+                    <motion.p
+                        className="history-description"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: false }}
+                        transition={{ duration: 0.6, delay: 0.2 }}
+                    >
                         우리가 걸어온 길, 그리고 앞으로 나아갈 길
-                    </p>
+                    </motion.p>
                 </div>
 
-                <div className="history-content-wrapper">
+                <motion.div
+                    className="history-content-wrapper"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, margin: "-50px" }}
+                    transition={{ duration: 0.8 }}
+                >
                     {/* Left Side: Animated Detail Card */}
                     <div className="history-preview-area">
                         <div key={activeIndex} className="history-detail-card fade-in-up">
@@ -91,7 +148,7 @@ export function HistorySection() {
                             </div>
                         ))}
                     </div>
-                </div>
+                </motion.div>
             </div>
         </section>
     );

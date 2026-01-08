@@ -6,28 +6,25 @@
   width: 4rem;
   height: 4rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, #9333EA, #7C3AED, #6D28D9);
+  background: linear-gradient(135deg, #345FFF, #1E40AF);
   padding: 3px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 1000;
-  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(52, 95, 255, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .chat-widget-button::before {
-  content: '';
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  background-color: white;
+  display: none;
 }
 
 .chat-widget-button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+  background-color: #2563EB;
+  box-shadow: 0 8px 20px rgba(52, 95, 255, 0.5);
 }
 
 .chat-widget-button:active {
@@ -37,10 +34,7 @@
 .chat-widget-icon {
   width: 1.75rem;
   height: 1.75rem;
-  background: linear-gradient(135deg, #9333EA, #7C3AED, #6D28D9);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: white;
   position: relative;
   z-index: 1;
 }
@@ -54,9 +48,10 @@
   max-width: calc(100vw - 4rem);
   height: 32rem;
   max-height: calc(100vh - 10rem);
-  background-color: white;
-  border-radius: 1rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  background-color: #0F172A;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
   z-index: 1001;
@@ -69,6 +64,7 @@
     opacity: 0;
     transform: translateY(1rem);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -87,7 +83,7 @@
 
 /* Chat Header */
 .chat-widget-header {
-  background: linear-gradient(135deg, #9333EA, #7C3AED, #6D28D9);
+  background: linear-gradient(135deg, #345FFF, #1E40AF);
   padding: 1.25rem 1.5rem;
   display: flex;
   justify-content: space-between;
@@ -101,7 +97,6 @@
 
 .chat-widget-title {
   font-size: 1.25rem;
-  font-weight: 600;
   margin: 0 0 0.25rem 0;
 }
 
@@ -141,7 +136,14 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  background-color: #F8FAFC;
+  background-color: transparent;
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.chat-widget-messages::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
 }
 
 .chat-widget-message {
@@ -154,14 +156,15 @@
 
 .chat-widget-message-bot {
   align-self: flex-start;
-  background-color: white;
-  color: #0F172A;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
 }
 
 .chat-widget-message-user {
   align-self: flex-end;
-  background: linear-gradient(135deg, #9333EA, #7C3AED, #6D28D9);
+  background: linear-gradient(135deg, #345FFF, #1E40AF);
   color: white;
 }
 
@@ -174,31 +177,34 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 1rem 1.5rem;
-  background-color: white;
-  border-top: 1px solid rgba(203, 213, 225, 0.3);
+  padding: 1rem 1.5rem 1.5rem;
+  background-color: transparent;
+  border-top: none;
 }
 
 .chat-widget-input {
   flex: 1;
-  padding: 0.75rem 1rem;
-  border: 1px solid rgba(203, 213, 225, 0.5);
+  background-color: rgba(255, 255, 255, 0.05);
+  height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.5rem;
+  color: white;
   font-size: 0.875rem;
   outline: none;
   transition: border-color 0.2s ease;
 }
 
 .chat-widget-input:focus {
-  border-color: #9333EA;
+  border-color: #345FFF;
 }
 
 .chat-widget-send-button {
-  background: linear-gradient(135deg, #9333EA, #7C3AED, #6D28D9);
+  background: linear-gradient(135deg, #345FFF, #1E40AF);
   border: none;
   border-radius: 0.5rem;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3rem;
+  height: 3rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -221,4 +227,3 @@
   height: 1.125rem;
   color: white;
 }
-

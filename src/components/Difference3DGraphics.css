@@ -1,0 +1,164 @@
+/* 3D Scene Common */
+.d3-scene {
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 1. Tech Edge Graphic (Yellow) */
+.tech-edge-wrapper {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    transform-style: preserve-3d;
+    /* GSAP will handle animation */
+}
+
+.tech-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    transform: translate(-50%, -50%) rotateX(45deg) rotateY(45deg);
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.8), rgba(234, 179, 8, 0.2));
+    border: 1px solid rgba(234, 179, 8, 0.6);
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
+    transform-style: preserve-3d;
+}
+
+.tech-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    border-top-color: rgba(234, 179, 8, 0.8);
+    transform-style: preserve-3d;
+}
+
+.ring-1 {
+    width: 50px;
+    height: 50px;
+}
+
+.ring-2 {
+    width: 70px;
+    height: 70px;
+    border: 1px dashed rgba(234, 179, 8, 0.2);
+}
+
+
+/* 2. Compact Solution Graphic (Blue) */
+.compact-cube-wrapper {
+    width: 50px;
+    height: 50px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-20deg) rotateY(45deg);
+}
+
+.cube-face {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: rgba(52, 95, 255, 0.1);
+    border: 1px solid rgba(52, 95, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: rgba(52, 95, 255, 0.8);
+    backface-visibility: visible;
+    /* Show faces from back for glass effect */
+    box-shadow: inset 0 0 15px rgba(52, 95, 255, 0.1);
+}
+
+.face-front {
+    transform: translateZ(25px);
+}
+
+.face-back {
+    transform: rotateY(180deg) translateZ(25px);
+}
+
+.face-right {
+    transform: rotateY(90deg) translateZ(25px);
+}
+
+.face-left {
+    transform: rotateY(-90deg) translateZ(25px);
+}
+
+.face-top {
+    transform: rotateX(90deg) translateZ(25px);
+    background: rgba(52, 95, 255, 0.2);
+}
+
+.face-bottom {
+    transform: rotateX(-90deg) translateZ(25px);
+}
+
+.cube-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: rgba(52, 95, 255, 0.8);
+    box-shadow: 0 0 20px rgba(52, 95, 255, 0.6);
+}
+
+
+/* 3. Partnership Graphic (Purple) */
+.partnership-wrapper {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    transform-style: preserve-3d;
+    transform: rotateX(-10deg) rotateY(10deg);
+}
+
+.pillar {
+    width: 12px;
+    background: linear-gradient(to top, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.8));
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    border-radius: 2px 2px 0 0;
+    position: relative;
+    transform-style: preserve-3d;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+    height: 0%;
+    /* Initial height, GSAP will animate */
+}
+
+.pillar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: inherit;
+    filter: blur(4px);
+    opacity: 0.5;
+}
+
+.pillar-top {
+    position: absolute;
+    top: -6px;
+    left: -1px;
+    width: 12px;
+    height: 6px;
+    background: rgba(168, 85, 247, 1);
+    transform: skewX(-45deg);
+    opacity: 0.8;
+}

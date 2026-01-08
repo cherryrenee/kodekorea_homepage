@@ -19,42 +19,41 @@ const ACTIVITIES: ActivityData[] = [
   {
     id: 'corporate',
     title: '기업 교육',
-    icon: <Briefcase className="w-6 h-6" />,
+    icon: <Briefcase className="w-5 h-5 md:w-6 md:h-6" />,
     method: '실무 기반 프로젝트형 학습 (PBL)',
-    description: '기업 현장에서 즉시 활용 가능한 기술 스택을 중심으로, 신입 사원부터 재직자까지 직무 역량을 극대화하는 맞춤형 교육을 제공합니다.',
+    description: '기업 현장에서 즉시 활용 가능한 기술 스택을 중심으로, 기관별 난이도·기간·예산에 맞춰 세부 커리큘럼을 재구성합니다.',
     curriculum: [
-      '신입 개발자 온보딩 과정',
-      '클라우드(AWS/Azure) 아키텍처 실무',
-      '데이터 분석 및 AI 활용 역량 강화',
-      'MSA 기반 백엔드 시스템 구축'
+      'AI 문서 & 업무 자동화 워크숍',
+      'LLM & 에이전트 기반 DX 실무 과정',
+      'AI 비전 & Edge AI 실무 과정'
     ],
     theme: 'blue'
   },
   {
     id: 'school',
     title: '학교 교육',
-    icon: <GraduationCap className="w-6 h-6" />,
+    icon: <GraduationCap className="w-5 h-5 md:w-6 md:h-6" />,
     method: '기초부터 심화까지 단계별 학습',
-    description: '초/중/고등학교 및 대학교 학생들을 대상으로, 코딩의 흥미를 유발하고 컴퓨팅적 사고력을 기르는 SW/AI 기초 소양 및 심화 교육을 진행합니다.',
+    description: '초·중·고 및 대학생을 대상으로 컴퓨팅 사고력의 뿌리를 만드는 IoT 교구 기반 교육부터, 하드웨어를 제어하고 데이터를 분석하는 전문 AI 프로그래밍까지 단계별 커리큘럼을 제공합니다.',
     curriculum: [
-      '블록 코딩 및 알고리즘 기초',
-      '파이썬을 활용한 데이터 과학 입문',
-      '웹/앱 개발 기초 및 진로 체험',
-      '나만의 AI 모델 만들기'
+      '마이크로비트 및 스마트환경 시스템 IoT 교구 실습',
+      '영재원 대상 인공지능 교육용 앱 개발 프로젝트',
+      '파이썬 기반 영상 처리 및 AI 심화 프로그래밍 특강',
+      '생성형 AI 예술 및 데이터 리터러시 입문 과정'
     ],
     theme: 'purple'
   },
   {
     id: 'hackathon',
     title: '해커톤',
-    icon: <Code2 className="w-6 h-6" />,
-    method: '단기간 몰입형 아이디어 구현',
-    description: '창의적인 아이디어를 제한된 시간 내에 실제 프로토타입으로 구현하는 대회를 운영하며, 기획부터 개발, 발표까지 전 과정을 멘토링합니다.',
+    icon: <Code2 className="w-5 h-5 md:w-6 md:h-6" />,
+    method: '아이디어를 실체화하는 몰입형 메이킹 프로젝트 (PBL)',
+    description: '전국 단위 SW마이스터고 연합 해커톤부터 대학 부설 과학영재원 캠프까지, 기획·설계·개발·배포의 전 과정을 경험하며 실제 동작하는 AIoT 프로토타입을 완성하는 실전형 대회를 운영합니다.',
     curriculum: [
-      '아이디에이션 및 팀 빌딩 워크숍',
-      '노코드/로우코드 툴 활용 프로토타이핑',
+      '전국 SW마이스터고 연합 및 과학영재원 PBL 해커톤',
+      '생성형 AI 활용 웹 서비스 기획 및 프로토타이핑 캠프',
       '해커톤 전담 멘토진 기술 지원',
-      '피칭 스킬 및 데모데이 운영'
+      '데이터분석 및 AI 역량 강화를 위한 Mandarine Hack 대회'
     ],
     theme: 'green'
   }
@@ -68,15 +67,27 @@ export function ActivitiesSection() {
   return (
     <section className="about-section">
       <div className="about-container">
-        <div className="about-header">
+        <motion.div
+          className="about-header"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false }}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className="about-title">주요 활동 분야</h2>
           <p className="about-subtitle">
-            코드코리아는 다양한 영역에서 디지털 혁신을 이끌어갑니다.
+            이론만 배우는 강의는 없습니다. 현장에서 즉시 활용 가능한 '진짜 기술'을 교육합니다.
           </p>
-        </div>
+        </motion.div>
 
         {/* Folder Tabs */}
-        <div className="activities-folder-wrapper">
+        <motion.div
+          className="activities-folder-wrapper"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
           <div className="folder-tabs">
             {ACTIVITIES.map((activity) => (
               <button
@@ -131,7 +142,7 @@ export function ActivitiesSection() {
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

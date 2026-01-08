@@ -15,6 +15,13 @@
   /* Match others */
 }
 
+@media (max-width: 1024px) {
+  .orbit-container {
+    align-items: flex-start;
+    padding-top: 4rem;
+  }
+}
+
 /* VibeFlow Background Effects */
 .background-wrapper {
   position: absolute;
@@ -59,6 +66,26 @@
   justify-content: center;
   align-items: center;
   padding: 40px 20px;
+}
+
+@media (max-width: 768px) {
+  .orbit-viewport {
+    transform: scale(0.7);
+    transform-origin: center center;
+    position: relative;
+    top: -50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .orbit-viewport {
+    transform: scale(0.45);
+    transform-origin: center center;
+    margin-left: -10px;
+    /* Adjust for better centering if needed */
+    position: relative;
+    margin-top: 0 !important;
+  }
 }
 
 /* Human Grid */

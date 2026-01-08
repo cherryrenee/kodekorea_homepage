@@ -2,19 +2,109 @@ import React, { useState } from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
 import './ChatWidget.css';
 
+import { supabase } from '../lib/supabaseClient';
+
+export interface Message {
+  id: number;
+  text: string;
+  isBot: boolean;
+  created_at?: string;
+}
+
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
+  const [messages, setMessages] = useState<Message[]>([]);
+  const messagesEndRef = React.useRef<HTMLDivElement>(null);
+  const [sessionId, setSessionId] = useState<string>('');
+
+  // 1. Session ID Init
+  React.useEffect(() => {
+    let sid = localStorage.getItem('chat_session_id');
+    if (!sid) {
+      sid = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+      localStorage.setItem('chat_session_id', sid);
+    }
+    setSessionId(sid);
+  }, []);
+
+  // 2. Fetch Initial Messages & Subscribe to Realtime
+  React.useEffect(() => {
+    if (!sessionId) return;
+
+    // Fetch previous messages
+    const fetchMessages = async () => {
+      const { data, error } = await supabase
+        .from('messages')
+        .select('*')
+        .eq('session_id', sessionId)
+        .order('created_at', { ascending: true });
+
+      if (data) {
+        const formattedMessages = data.map((msg: any) => ({
+          id: msg.id,
+          text: msg.text,
+          isBot: msg.is_bot
+        }));
+        // If empty, show welcome message
+        if (formattedMessages.length === 0) {
+          setMessages([{ id: 0, text: '안녕하세요! KODE KOREA입니다. 무엇을 도와드릴까요?', isBot: true }]);
+        } else {
+          setMessages(formattedMessages);
+        }
+      }
+    };
+
+    fetchMessages();
+
+    // Subscribe to new messages
+    const channel = supabase
+      .channel('chat-updates')
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'messages',
+          filter: `session_id=eq.${sessionId}`
+        },
+        (payload) => {
+          const newMessage = payload.new;
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: newMessage.id,
+              text: newMessage.text,
+              isBot: newMessage.is_bot
+            }
+          ]);
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [sessionId]);
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
   };
 
-  const handleSend = () => {
-    if (message.trim()) {
-      // 여기에 메시지 전송 로직 추가
-      console.log('Message sent:', message);
-      setMessage('');
+  const handleSend = async () => {
+    if (message.trim() && sessionId) {
+      const textToSend = message;
+      setMessage(''); // Clear input immediately for better UX
+
+      const { error } = await supabase
+        .from('messages')
+        .insert([
+          { session_id: sessionId, text: textToSend, is_bot: false }
+        ]);
+
+      if (error) {
+        console.error('Error sending message:', error);
+      }
     }
   };
 
@@ -26,7 +116,6 @@ export function ChatWidget() {
 
   return (
     <>
-      {/* Chat Button */}
       <button
         className="chat-widget-button"
         onClick={toggleChat}
@@ -35,7 +124,6 @@ export function ChatWidget() {
         <MessageCircle className="chat-widget-icon" />
       </button>
 
-      {/* Chat Window */}
       {isOpen && (
         <div className="chat-widget-window">
           <div className="chat-widget-header">
@@ -51,13 +139,19 @@ export function ChatWidget() {
               <X className="chat-widget-close-icon" />
             </button>
           </div>
-          
+
           <div className="chat-widget-messages">
-            <div className="chat-widget-message chat-widget-message-bot">
-              <p>안녕하세요! KODE KOREA입니다. 무엇을 도와드릴까요?</p>
-            </div>
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`chat-widget-message ${msg.isBot ? 'chat-widget-message-bot' : 'chat-widget-message-user'}`}
+              >
+                <p>{msg.text}</p>
+              </div>
+            ))}
+            <div ref={messagesEndRef} />
           </div>
-          
+
           <div className="chat-widget-input-container">
             <input
               type="text"

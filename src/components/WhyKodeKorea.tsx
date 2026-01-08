@@ -19,7 +19,7 @@ const FEATURES = [
   },
   {
     id: 2,
-    title: "기초부터 감각까지,\n본질을 꿰뚫는 Bottom-up 학습법",
+    title: "기초부터 실무 적용까지, 하나씩\n 쌓아올리는 Bottom-up 학습법",
     subtitle: "VIBECODING SYSTEM",
     description: "막연한 이론 나열은 지양합니다. Vibecoding 기반의 직관적인 감각을 익히고, 탄탄한 기초부터 실전 응용까지 단계별로 쌓아 올리는 Bottom-up 방식으로 실질적인 구현 능력을 완성합니다.",
     icon: <Users className="w-8 h-8" />,
@@ -48,7 +48,7 @@ export function WhyKodeKorea() {
             className="why-zigzag-title"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ duration: 0.6 }}
           >
             왜 코드코리아일까?
@@ -57,7 +57,7 @@ export function WhyKodeKorea() {
             className="why-zigzag-subtitle"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             코드코리아는 ‘사라지는 PoC’가 아니라, 조직 안에 남는 DX 자산을 만드는 AI·데이터·DX 교육 & 워크숍 파트너입니다.
@@ -77,7 +77,7 @@ export function WhyKodeKorea() {
                   className="why-text-side"
                   initial={{ opacity: 0, x: isEven ? -50 : 50 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
+                  viewport={{ once: false, margin: "-100px" }}
                   transition={{ duration: 0.8, ease: "easeOut" }}
                 >
                   <div className="why-feature-badge" style={{ color: feature.color, borderColor: feature.color }}>
@@ -96,7 +96,7 @@ export function WhyKodeKorea() {
                   className="why-image-side"
                   initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "-100px" }}
+                  viewport={{ once: false, margin: "-100px" }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                 >
                   <div className="why-image-frame">
@@ -155,7 +155,7 @@ function CurriculumAnimation() {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true }}
+        viewport={{ once: false }}
       >
         {/* Floating Code Blocks */}
         {['Project Initialization', 'API Integration', 'Deployment Pipeline'].map((text, i) => (
