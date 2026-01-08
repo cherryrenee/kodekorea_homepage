@@ -129,7 +129,8 @@ export function ChatWidget() {
           <div className="chat-widget-header">
             <div className="chat-widget-header-content">
               <h3 className="chat-widget-title">채팅하기</h3>
-              <p className="chat-widget-subtitle">문의사항을 남겨주세요</p>
+              <p className="chat-widget-subtitle">원활한 상담과 정확한 업무 처리를 위해 채팅 내용이 저장됩니다.</p>
+              <p className="chat-widget-subtitle">상담시간: 평일 9:00 ~ 18:00</p>
             </div>
             <button
               className="chat-widget-close"
