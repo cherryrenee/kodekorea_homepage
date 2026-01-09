@@ -1,4 +1,3 @@
-import React from 'react';
 import { NavigationSection } from '../components/NavigationSection';
 import { BottomUpHero } from '../components/BottomUpHero';
 import { TractionSection } from '../components/TractionSection';

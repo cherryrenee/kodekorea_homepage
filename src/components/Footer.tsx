@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram, Leaf } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, Phone, MapPin, Instagram, Leaf } from 'lucide-react';
 import './Footer.css';
 
 const logoSrc = '/kodekorealogo.png';

@@ -1,6 +1,6 @@
-import React from 'react';
+// import React from 'react';
 import { motion } from 'framer-motion';
-import { Target, Users, Zap, ArrowRight } from 'lucide-react';
+import { Target, Users, Zap } from 'lucide-react';
 import EvolutionFlow from './EvolutionFlow';
 import VibeAutomationFlow from './VibeAutomationFlow';
 import Personalized from './Personalized';
@@ -125,6 +125,7 @@ export function WhyKodeKorea() {
 }
 
 // Animation Component for "Practical Curriculum"
+/*
 function CurriculumAnimation() {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -145,7 +146,6 @@ function CurriculumAnimation() {
 
   return (
     <div className="w-full h-full bg-[#1A1F2C] flex flex-col items-center justify-center relative overflow-hidden p-8">
-      {/* Background Grid */}
       <div className="absolute inset-0 opacity-20"
         style={{ backgroundImage: 'linear-gradient(#345FFF 1px, transparent 1px), linear-gradient(90deg, #345FFF 1px, transparent 1px)', backgroundSize: '40px 40px' }}>
       </div>
@@ -157,7 +157,6 @@ function CurriculumAnimation() {
         whileInView="visible"
         viewport={{ once: false }}
       >
-        {/* Floating Code Blocks */}
         {['Project Initialization', 'API Integration', 'Deployment Pipeline'].map((text, i) => (
           <motion.div
             key={i}
@@ -184,7 +183,6 @@ function CurriculumAnimation() {
         ))}
       </motion.div>
 
-      {/* Floating Particles */}
       <motion.div
         className="absolute top-10 right-10 w-20 h-20 bg-blue-500/30 rounded-full blur-3xl"
         animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
@@ -193,3 +191,4 @@ function CurriculumAnimation() {
     </div>
   );
 }
+*/

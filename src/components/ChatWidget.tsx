@@ -60,7 +60,7 @@ export function ChatWidget() {
 
     // Fetch previous messages
     const fetchMessages = async () => {
-      const { data, error } = await supabase
+      const { data } = await supabase
         .from('messages')
         .select('*')
         .eq('session_id', sessionId)

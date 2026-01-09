@@ -49,7 +49,7 @@ export function AdminChat() {
 
     // Fetch Sessions (Group messages by session_id in client for MVP)
     const fetchSessions = async () => {
-        const { data, error } = await supabase
+        const { data } = await supabase
             .from('messages')
             .select('*')
             .order('created_at', { ascending: false });

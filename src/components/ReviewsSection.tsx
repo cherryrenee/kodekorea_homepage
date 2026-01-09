@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Star, Quote, Building2, GraduationCap, Trophy, Briefcase, ArrowRight, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Quote, Building2, GraduationCap, Trophy, Briefcase, ArrowRight, ChevronRight, ChevronLeft } from 'lucide-react';
 import './ReviewsSection.css';
 import { InquiryModal } from './InquiryModal';
 

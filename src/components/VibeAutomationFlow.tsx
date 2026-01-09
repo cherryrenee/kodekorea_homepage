@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence, useInView } from "framer-motion"
 import { Send, Code2, Search, Mail, Calendar, CheckCircle2, Terminal } from "lucide-react"
 import "./VibeAutomationFlow.css"

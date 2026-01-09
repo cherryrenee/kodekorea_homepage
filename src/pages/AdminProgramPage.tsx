@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '../lib/supabaseClient';
-import { Upload, Trash2, Plus, Calendar, Save, Loader2, Image as ImageIcon, X } from 'lucide-react';
+import { Upload, Trash2, Plus, Save, Loader2, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import './AdminProgram.css';
 
@@ -24,7 +24,7 @@ export function AdminProgramPage() {
 
     // Data State
     const [programs, setPrograms] = useState<Program[]>([]);
-    const [loading, setLoading] = useState(false);
+    // const [loading, setLoading] = useState(false); // Unused
 
     // Form State
     const [editMode, setEditMode] = useState<number | null>(null); // null means adding new
@@ -62,14 +62,14 @@ export function AdminProgramPage() {
 
     // Fetch Programs
     const fetchPrograms = async () => {
-        setLoading(true);
-        const { data, error } = await supabase
+        // setLoading(true);
+        const { data } = await supabase
             .from('programs')
             .select('*')
             .order('created_at', { ascending: false });
 
         if (data) setPrograms(data);
-        setLoading(false);
+        // setLoading(false);
     };
 
     useEffect(() => {

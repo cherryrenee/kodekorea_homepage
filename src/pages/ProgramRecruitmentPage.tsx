@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { NavigationSection } from '../components/NavigationSection';
 import { Footer } from '../components/Footer';
 import { supabase } from '../lib/supabaseClient';
-import { Calendar, Users, ArrowRight, X } from 'lucide-react';
+import { Calendar, Users, ArrowRight } from 'lucide-react';
 import './ProgramRecruitment.css';
 
 interface Program {
@@ -28,7 +28,7 @@ export function ProgramRecruitmentPage() {
 
     const fetchPrograms = async () => {
         setLoading(true);
-        const { data, error } = await supabase
+        const { data } = await supabase
             .from('programs')
             .select('*')
             .order('created_at', { ascending: false });

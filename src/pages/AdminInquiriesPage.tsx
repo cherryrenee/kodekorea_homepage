@@ -38,7 +38,7 @@ export function AdminInquiriesPage() {
 
     const fetchInquiries = async () => {
         setLoading(true);
-        const { data, error } = await supabase
+        const { data } = await supabase
             .from('inquiries')
             .select('*')
             .order('created_at', { ascending: false });

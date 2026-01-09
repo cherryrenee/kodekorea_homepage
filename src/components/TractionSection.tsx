@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, animate } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { useInView, animate } from 'framer-motion';
 import './TractionSection.css';
 
 const PARTNERS = [

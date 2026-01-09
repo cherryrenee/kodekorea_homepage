@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence, useInView } from "framer-motion"
-import { User, MousePointer2, BarChart3, ShieldCheck, Zap, BookOpen, TrendingUp } from "lucide-react"
+import { User, BarChart3, ShieldCheck, Zap, BookOpen, TrendingUp } from "lucide-react"
 import "./Personalized.css"
 
 export default function App() {
