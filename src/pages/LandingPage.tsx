@@ -11,6 +11,8 @@ import { Footer } from '../components/Footer';
 import { ChatWidget } from '../components/ChatWidget';
 import { BackgroundEffect } from '../components/BackgroundEffect';
 
+import { ScrollToTopButton } from '../components/ScrollToTopButton';
+
 export function LandingPage() {
     return (
         <div className="min-h-screen bg-background w-full">
@@ -22,14 +24,33 @@ export function LandingPage() {
                 <BottomUpHero />
                 <TractionSection />
             </div>
-            <WhyKodeKorea />
-            {/* <HistorySection /> */}
-            <ActivitiesSection />
-            <DifferenceSection />
-            <MethodologySection />
-            <ReviewsSection />
-            <Footer />
+
+            <section id="about">
+                <WhyKodeKorea />
+            </section>
+
+            <section id="curriculum">
+                <ActivitiesSection />
+            </section>
+
+            <section id="difference">
+                <DifferenceSection />
+            </section>
+
+            <section id="methodology">
+                <MethodologySection />
+            </section>
+
+            <section id="reviews">
+                <ReviewsSection />
+            </section>
+
+            <section id="contact">
+                <Footer />
+            </section>
+
             <ChatWidget />
+            <ScrollToTopButton />
         </div>
     );
 }

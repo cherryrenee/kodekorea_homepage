@@ -126,11 +126,21 @@
 .stats-partners-label {
   text-align: center;
   font-size: 1rem;
-  font-weight: 600;
-  color: #64748B;
+  /* Smaller font for mobile */
+  font-weight: 400;
+  font-family: 'Anemone', sans-serif;
+  color: #FFFFFF;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  margin-bottom: 5rem;
+  margin-bottom: 3rem;
+  /* Reduced margin for mobile */
+}
+
+@media (min-width: 768px) {
+  .stats-partners-label {
+    font-size: 1.25rem;
+    margin-bottom: 5rem;
+  }
 }
 
 .stats-slider-track {
@@ -149,20 +159,26 @@
 
 .stats-partner-item {
   flex-shrink: 0;
-  width: 250px;
-  /* Increased width */
-  height: 120px;
-  /* Increased height */
+  width: 140px;
+  /* Reduced width for mobile */
+  height: 70px;
+  /* Reduced height for mobile */
   background-color: transparent;
-  /* Removed background */
   border: none;
-  /* Removed border */
   border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 2rem;
-  /* Add padding to enforce visual spacing between logos */
+  padding: 0 0.75rem;
+  /* Reduced padding for mobile */
+}
+
+@media (min-width: 768px) {
+  .stats-partner-item {
+    width: 250px;
+    height: 120px;
+    padding: 0 2rem;
+  }
 }
 
 /* Removed hover transform effect */

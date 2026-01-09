@@ -39,6 +39,20 @@
   z-index: 1;
 }
 
+.chat-unread-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  background-color: #EF4444;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  z-index: 1001;
+  /* Higher than button content */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
 /* Chat Window */
 .chat-widget-window {
   position: fixed;

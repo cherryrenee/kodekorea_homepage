@@ -48,7 +48,7 @@ export function Footer() {
                 </div>
                 <div>
                   <div className="footer-contact-label">Phone</div>
-                  <div className="footer-contact-value">010-</div>
+                  <div className="footer-contact-value">010-2751-7966</div>
                 </div>
               </div>
 
@@ -67,10 +67,10 @@ export function Footer() {
 
         {/* Social Icons */}
         <div className="footer-social">
-          <a href="https://www.inflearn.com" target="_blank" rel="noopener noreferrer" className="footer-social-button" aria-label="Inflearn">
+          <a href="https://www.inflearn.com/users/1098986/@shain19128696" target="_blank" rel="noopener noreferrer" className="footer-social-button" aria-label="Inflearn">
             <Leaf className="footer-social-icon" />
           </a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="footer-social-button" aria-label="Instagram">
+          <a href="https://www.instagram.com/kodekorea?igsh=ZmVpZW01c3pscDh4&utm_source=qr" target="_blank" rel="noopener noreferrer" className="footer-social-button" aria-label="Instagram">
             <Instagram className="footer-social-icon" />
           </a>
         </div>

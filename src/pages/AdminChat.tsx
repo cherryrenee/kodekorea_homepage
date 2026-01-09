@@ -129,7 +129,7 @@ export function AdminChat() {
         return (
             <div className="admin-login-container">
                 <form onSubmit={handleLogin} className="admin-login-box">
-                    <h2 className="text-2xl font-bold text-white mb-6 text-center">Admin Login</h2>
+                    <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1.5rem', color: 'white' }}>Admin Login</h2>
                     <input
                         type="password"
                         value={password}
@@ -151,9 +151,9 @@ export function AdminChat() {
         <div className="admin-container">
             {/* Sidebar List */}
             <div className="admin-sidebar">
-                <div className="admin-sidebar-header justify-between">
-                    <div className="flex items-center gap-2">
-                        <Users size={20} className="text-blue-400" />
+                <div className="admin-sidebar-header">
+                    <div className="admin-sidebar-title">
+                        <Users size={20} className="text-blue-400" style={{ color: '#60A5FA' }} />
                         <span>Sessions</span>
                     </div>
                     {unansweredCount > 0 && (
@@ -169,16 +169,16 @@ export function AdminChat() {
                             onClick={() => setSelectedSessionId(session.session_id)}
                             className={`admin-session-item ${selectedSessionId === session.session_id ? 'active' : ''}`}
                         >
-                            <div className="flex justify-between items-start mb-1">
-                                <div className="font-mono text-xs text-gray-500">ID: {session.session_id.slice(0, 8)}...</div>
+                            <div className="admin-session-header">
+                                <span className="admin-session-id">ID: {session.session_id.slice(0, 8)}...</span>
                                 {session.is_unanswered && (
                                     <div className="admin-dot-new" title="Needs Reply"></div>
                                 )}
                             </div>
-                            <div className={`text-sm truncate font-medium ${session.is_unanswered ? 'text-white' : 'text-gray-400'}`}>
+                            <div className={`admin-session-message ${session.is_unanswered ? 'unanswered' : ''}`}>
                                 {session.last_message}
                             </div>
-                            <div className="text-xs text-gray-500 mt-2 text-right">
+                            <div className="admin-session-time">
                                 {new Date(session.updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </div>
                         </div>
@@ -191,11 +191,11 @@ export function AdminChat() {
                 {selectedSessionId ? (
                     <>
                         <div className="admin-chat-header">
-                            <span className="flex items-center gap-2 text-white font-medium">
-                                <MessageSquare size={18} className="text-blue-400" />
-                                Chat with <span className="text-blue-200">{selectedSessionId.slice(0, 8)}...</span>
+                            <span className="chat-header-user">
+                                <MessageSquare size={18} style={{ color: '#60A5FA' }} />
+                                Chat with <span style={{ color: '#BFDBFE' }}>{selectedSessionId.slice(0, 8)}...</span>
                             </span>
-                            <span className="text-xs font-mono bg-gray-700/50 px-2 py-1 rounded text-gray-400 border border-gray-600/50">
+                            <span className="chat-header-id">
                                 {selectedSessionId}
                             </span>
                         </div>
@@ -204,7 +204,7 @@ export function AdminChat() {
                             {messages.map(msg => (
                                 <div key={msg.id} className={`admin-message ${msg.is_bot ? 'admin' : 'user'}`}>
                                     {msg.text}
-                                    <div className={`text-[10px] mt-1 text-right ${msg.is_bot ? 'text-blue-200' : 'text-gray-500'}`}>
+                                    <div className="message-time">
                                         {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                     </div>
                                 </div>
@@ -215,13 +215,13 @@ export function AdminChat() {
                         <div className="admin-input-area">
                             <form
                                 onSubmit={(e) => { e.preventDefault(); handleSendReply(); }}
-                                className="flex gap-3"
+                                className="admin-chat-form"
                             >
                                 <input
                                     type="text"
                                     value={replyText}
                                     onChange={(e) => setReplyText(e.target.value)}
-                                    className="flex-1 bg-gray-800/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:border-blue-500 outline-none transition-colors"
+                                    className="admin-chat-input"
                                     placeholder="Type a reply as admin..."
                                 />
                                 <button type="submit" className="admin-send-btn">
@@ -231,11 +231,11 @@ export function AdminChat() {
                         </div>
                     </>
                 ) : (
-                    <div className="flex-1 flex flex-col items-center justify-center text-gray-500 gap-4">
-                        <div className="w-16 h-16 rounded-2xl bg-gray-800/50 flex items-center justify-center mb-2">
-                            <MessageSquare size={32} className="text-gray-600" />
+                    <div className="admin-empty-state">
+                        <div className="admin-empty-icon">
+                            <MessageSquare size={32} />
                         </div>
-                        <p className="text-gray-400">Select a session from the sidebar to start chatting</p>
+                        <p>Select a session from the sidebar to start chatting</p>
                     </div>
                 )}
             </div>

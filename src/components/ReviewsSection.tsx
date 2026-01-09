@@ -1,34 +1,35 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Star, Quote, Building2, GraduationCap, Trophy, Briefcase, ArrowRight, ChevronRight, ChevronLeft } from 'lucide-react';
 import './ReviewsSection.css';
+import { InquiryModal } from './InquiryModal';
 
 const REVIEWS = [
   {
     id: 1,
     name: "강** 학생",
-    role: "OO대학교 컴퓨터공학과",
-    type: "University",
+    role: "부산 기계공학고",
+    type: "High School",
     icon: <GraduationCap className="w-5 h-5" />,
     rating: 5,
     quote: "강의가 끝난 뒤에는 막연함이 아닌, '혼자서도 할 수 있다'는 실질적인 자신감이 남습니다.",
     description: "군더더기 없는 설명 뒤에 바로 실습이 이어지니까 흐름이 끊기지 않고 이해가 정말 잘 됐어요. 그냥 코드만 따라 치는 게 아니라 왜 이렇게 되는지 원리부터 자연스럽게 깨우치게 해줘서 좋았고, 다 듣고 나니 이제는 혼자서도 충분히 해볼 수 있겠다는 자신감이 확실히 생겼습니다.",
-    tags: ["실습", "실무 연계", "졸업작품 멘토링"]
+    tags: ["실습", "실무 연계", "자신감"]
   },
   {
     id: 2,
-    name: "이영희 CTO",
-    role: "AI 스타트업 (시리즈 B)",
+    name: "신** 사원",
+    role: "IT 기업",
     type: "Company",
     icon: <Building2 className="w-5 h-5" />,
     rating: 5,
-    quote: "신입 개발자 온보딩 비용이\n확연히 줄었습니다.",
-    description: "코드코리아 수료생들은 Git 협업부터 클린 코드 작성까지, 실무에 투입되자마자 1인분을 해냅니다. 채용 연계 만족도가 매우 높아 매 기수 채용하고 있습니다.",
+    quote: "업무의 효율성이\n확연히 올랐습니다.",
+    description: "가장 최신 기술을 배울 수 있어 훨씬 편리하게 작업할 수 있었고 쉽게 핵심만 짚어서 배우니 빠르게 적용할 수 있었습니다. 지금은 기존의 일의 80%를 ai로 효율적이게 처리할 수 있어 업무 효율성이 확연히 올랐습니다.",
     tags: ["즉시 전력감", "협업 능력", "문제 해결력"]
   },
   {
     id: 3,
-    name: "박지민 팀장",
+    name: "박** 팀장",
     role: "전국 대학생 해커톤 운영위",
     type: "Hackathon",
     icon: <Trophy className="w-5 h-5" />,
@@ -39,7 +40,7 @@ const REVIEWS = [
   },
   {
     id: 4,
-    name: "최민수 인사팀장",
+    name: "최** 인사팀장",
     role: "중견 IT 기업 채용담당",
     type: "Corporate HR",
     icon: <Briefcase className="w-5 h-5" />,
@@ -51,6 +52,7 @@ const REVIEWS = [
 ];
 
 export function ReviewsSection() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -131,20 +133,26 @@ export function ReviewsSection() {
               </motion.div>
             ))}
 
-            {/* CTA Card at the end */}
-            <div className="review-cta-card">
-              <div className="cta-content">
-                <h3>파트너가<br />되어주세요</h3>
-                <p>우수한 인재를<br />가장 먼저 만나보세요.</p>
-                <button className="cta-btn">
-                  제휴 문의 <ArrowRight size={16} />
-                </button>
+          </div>
+        </div>
+
+        <div className="reviews-cta-container">
+          <div className="review-cta-card full-mode">
+            <div className="cta-content horizontal">
+              <div className="cta-text">
+                <h3>파트너가 되어주세요</h3>
+                <p>우수한 인재를 가장 먼저 만나보세요.</p>
               </div>
+              <button className="cta-btn" onClick={() => setIsModalOpen(true)}>
+                제휴 문의 <ArrowRight size={16} />
+              </button>
             </div>
           </div>
         </div>
 
       </div>
+
+      <InquiryModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </section>
   );
 }

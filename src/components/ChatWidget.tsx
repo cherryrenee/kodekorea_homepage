@@ -18,6 +18,32 @@ export function ChatWidget() {
   const messagesEndRef = React.useRef<HTMLDivElement>(null);
   const [sessionId, setSessionId] = useState<string>('');
 
+  const [hasUnread, setHasUnread] = useState(() => {
+    // Persist unread state across refreshes
+    return localStorage.getItem('chat_has_unread') === 'true';
+  });
+
+  React.useEffect(() => {
+    localStorage.setItem('chat_has_unread', String(hasUnread));
+  }, [hasUnread]);
+
+  const isOpenRef = React.useRef(isOpen);
+
+  // Auto-scroll to bottom
+  React.useEffect(() => {
+    if (isOpen && messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, isOpen]);
+
+  React.useEffect(() => {
+    isOpenRef.current = isOpen;
+    if (isOpen) {
+      setHasUnread(false);
+      localStorage.setItem('chat_last_read_time', new Date().toISOString());
+    }
+  }, [isOpen]);
+
   // 1. Session ID Init
   React.useEffect(() => {
     let sid = localStorage.getItem('chat_session_id');
@@ -44,8 +70,21 @@ export function ChatWidget() {
         const formattedMessages = data.map((msg: any) => ({
           id: msg.id,
           text: msg.text,
-          isBot: msg.is_bot
+          isBot: msg.is_bot,
+          created_at: msg.created_at
         }));
+
+        // Check for offline unread messages on load
+        if (formattedMessages.length > 0) {
+          const lastMsg = formattedMessages[formattedMessages.length - 1];
+          if (lastMsg.isBot) {
+            const lastRead = localStorage.getItem('chat_last_read_time');
+            if (!lastRead || new Date(lastMsg.created_at!) > new Date(lastRead)) {
+              setHasUnread(true);
+            }
+          }
+        }
+
         // If empty, show welcome message
         if (formattedMessages.length === 0) {
           setMessages([{ id: 0, text: '안녕하세요! KODE KOREA입니다. 무엇을 도와드릴까요?', isBot: true }]);
@@ -65,11 +104,15 @@ export function ChatWidget() {
         {
           event: 'INSERT',
           schema: 'public',
-          table: 'messages',
-          filter: `session_id=eq.${sessionId}`
+          table: 'messages'
         },
         (payload) => {
           const newMessage = payload.new;
+          if (newMessage.session_id !== sessionId) return;
+
+          if (newMessage.is_bot && !isOpenRef.current) {
+            setHasUnread(true);
+          }
           setMessages((prev) => [
             ...prev,
             {
@@ -89,6 +132,9 @@ export function ChatWidget() {
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
+    if (!isOpen) {
+      setHasUnread(false);
+    }
   };
 
   const handleSend = async () => {
@@ -122,6 +168,7 @@ export function ChatWidget() {
         aria-label="Open chat"
       >
         <MessageCircle className="chat-widget-icon" />
+        {hasUnread && <span className="chat-unread-badge" />}
       </button>
 
       {isOpen && (
