@@ -1,0 +1,325 @@
+/* Program Recruitment Page */
+.program-page {
+    min-height: 100vh;
+    background-color: #0F172A;
+    color: white;
+    font-family: 'Pretendard', sans-serif;
+    background: radial-gradient(circle at top, rgba(37, 99, 235, 0.3) 0%, #020617 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.program-hero {
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+}
+
+.program-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.program-hero p {
+    font-size: 1.125rem;
+    color: #94a3b8;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.program-list-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10rem 0 15rem;
+    /* 상단 10rem, 하단 15rem */
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    min-height: 80vh;
+    /* 본문 최소 높이 더 확보 */
+}
+
+@media (min-width: 768px) {
+    .program-list-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .program-list-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Card Style */
+.program-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.card-image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    /* 정사각형 */
+    overflow: hidden;
+    position: relative;
+    background-color: #1e293b;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.program-card:hover .card-image {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.status-badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.status-badge.recruiting {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-badge.upcoming {
+    background: rgba(250, 204, 21, 0.2);
+    color: #facc15;
+    border: 1px solid rgba(250, 204, 21, 0.3);
+}
+
+.status-badge.closed {
+    background: rgba(148, 163, 184, 0.2);
+    color: #94a3b8;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.card-title {
+    font-size: 1.25rem;
+    color: white;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-item {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: right;
+    font-weight: 600;
+    color: #3b82f6;
+    font-size: 0.9rem;
+}
+
+/* Empty State */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 5rem;
+    color: #64748b;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%;
+}
+
+/* Detail Modal */
+.prog-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.prog-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.prog-modal-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    background: #1e293b;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow-y: auto;
+    animation: modalUp 0.3s ease-out;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+    /* 스크롤바 숨기기 */
+    scrollbar-width: none;
+}
+
+.prog-modal-container::-webkit-scrollbar {
+    display: none;
+}
+
+@keyframes modalUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.prog-modal-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 데스크탑에서 모달 이미지 높이 제한 */
+@media (min-width: 1024px) {
+    .prog-modal-image {
+        max-height: 80vh;
+        /* 화면 높이의 80%까지만 */
+        width: auto;
+        /* 가로는 비율에 맞게 */
+        max-width: 100%;
+        /* 컨테이너 넓이는 넘지 않게 */
+        margin: 0 auto;
+        /* 중앙 정렬 */
+    }
+}
+
+.prog-modal-content {
+    padding: 2.5rem;
+}
+
+.prog-modal-header {
+    margin-bottom: 2rem;
+}
+
+.prog-modal-title {
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.prog-modal-badges {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.prog-modal-desc {
+    font-size: 1.1rem;
+    color: #cbd5e1;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    margin-bottom: 3rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 1.5rem;
+    border-radius: 1rem;
+}
+
+.prog-modal-footer {
+    position: sticky;
+    bottom: 0;
+    background: #1e293b;
+    padding: 1.5rem 2.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.apply-btn {
+    background: #2563eb;
+    color: white;
+    font-weight: 700;
+    padding: 1rem 2.5rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background 0.2s;
+}
+
+.apply-btn:hover {
+    background: #1d4ed8;
+}
+
+.close-btn {
+    background: transparent;
+    color: #94a3b8;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}

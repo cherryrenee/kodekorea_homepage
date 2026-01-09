@@ -282,12 +282,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.7rem 1.4rem;
+  padding: 1rem 2.5rem;
   background: #fff;
   color: #2E1065;
   border-radius: 99px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
   transition: opacity 0.3s;
   cursor: pointer;
   /* Added */
@@ -299,7 +299,8 @@
 
 /* CTA Container & Full Mode */
 .reviews-cta-container {
-  margin-top: 4rem;
+  margin-top: 8rem;
+  margin-bottom: 4rem;
   display: flex;
   justify-content: center;
   padding: 0 1rem;
@@ -331,7 +332,6 @@
 
 .cta-text h3 {
   font-size: 1.75rem;
-  font-weight: 700;
   color: #fff;
   margin-bottom: 0.75rem;
 }

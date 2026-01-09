@@ -32,11 +32,20 @@ export function AdminChat() {
     const handleLogin = (e: React.FormEvent) => {
         e.preventDefault();
         if (password === 'admin1234') {
+            sessionStorage.setItem('isAdmin', 'true');
             setIsAuthenticated(true);
         } else {
             alert('비밀번호가 틀렸습니다.');
         }
     };
+
+    // Check Session Logic
+    useEffect(() => {
+        const adminSession = sessionStorage.getItem('isAdmin');
+        if (adminSession === 'true') {
+            setIsAuthenticated(true);
+        }
+    }, []);
 
     // Fetch Sessions (Group messages by session_id in client for MVP)
     const fetchSessions = async () => {

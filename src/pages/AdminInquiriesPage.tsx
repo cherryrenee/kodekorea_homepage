@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
-import { Building2, Calendar, Mail, Phone, User, FileText, ArrowLeft, RefreshCw } from 'lucide-react';
+import { Calendar, Mail, Phone, User, FileText, ArrowLeft, RefreshCw, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import './AdminInquiries.css';
 
@@ -29,6 +29,7 @@ export function AdminInquiriesPage() {
     const handleLogin = (e: React.FormEvent) => {
         e.preventDefault();
         if (password === 'admin1234') {
+            sessionStorage.setItem('isAdmin', 'true');
             setIsAuthenticated(true);
         } else {
             alert('비밀번호가 틀렸습니다.');
@@ -47,6 +48,28 @@ export function AdminInquiriesPage() {
         }
         setLoading(false);
     };
+
+    const handleDelete = async (id: number) => {
+        if (!window.confirm('정말 이 문의 내역을 삭제하시겠습니까?')) return;
+
+        const { error } = await supabase
+            .from('inquiries')
+            .delete()
+            .eq('id', id);
+
+        if (error) {
+            alert('삭제 실패: ' + error.message);
+        } else {
+            fetchInquiries();
+        }
+    };
+
+    useEffect(() => {
+        const adminSession = sessionStorage.getItem('isAdmin');
+        if (adminSession === 'true') {
+            setIsAuthenticated(true);
+        }
+    }, []);
 
     useEffect(() => {
         if (isAuthenticated) {
@@ -120,7 +143,7 @@ export function AdminInquiriesPage() {
                                 <div className="inquiry-header">
                                     <div className="inquiry-title-group">
                                         <span className={`education-badge ${inquiry.education_type === 'Online' ? 'online' :
-                                                inquiry.education_type === 'Offline' ? 'offline' : 'blended'
+                                            inquiry.education_type === 'Offline' ? 'offline' : 'blended'
                                             }`}>
                                             {inquiry.education_type === 'Offline' ? '오프라인' : inquiry.education_type === 'Online' ? '온라인' : '블렌디드'}
                                         </span>
@@ -129,8 +152,28 @@ export function AdminInquiriesPage() {
                                             <span>({inquiry.org_type})</span>
                                         </h3>
                                     </div>
-                                    <div className="inquiry-date">
-                                        {new Date(inquiry.created_at).toLocaleString('ko-KR')}
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                        <div className="inquiry-date">
+                                            {new Date(inquiry.created_at).toLocaleString('ko-KR')}
+                                        </div>
+                                        <button
+                                            onClick={() => handleDelete(inquiry.id)}
+                                            style={{
+                                                background: 'rgba(239, 68, 68, 0.1)',
+                                                border: '1px solid rgba(239, 68, 68, 0.3)',
+                                                borderRadius: '0.5rem',
+                                                padding: '0.4rem',
+                                                color: '#ef4444',
+                                                cursor: 'pointer',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                transition: 'all 0.2s'
+                                            }}
+                                            title="삭제"
+                                        >
+                                            <Trash2 size={16} />
+                                        </button>
                                     </div>
                                 </div>
 

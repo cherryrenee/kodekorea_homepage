@@ -5,7 +5,9 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
-const ADMIN_EMAILS = ['sujin01@kodekorea.kr', 'seongho.cho@kodekorea.kr'];
+// Resend 테스트 모드에서는 본인 이메일로만 발송 가능합니다.
+// 도메인 인증 후에는 원하는 이메일 주소를 추가하세요.
+const ADMIN_EMAILS = ['shinsujin8446@gmail.com'];
 
 const handler = async (request: Request): Promise<Response> => {
     // 1. 요청 데이터 파싱 (Supabase Webhook에서 보낸 데이터)
@@ -68,7 +70,7 @@ const handler = async (request: Request): Promise<Response> => {
                 'Authorization': `Bearer ${RESEND_API_KEY}`
             },
             body: JSON.stringify({
-                from: 'KODE KOREA Bot <onboarding@resend.dev>', // Resend 도메인 인증 전에는 이것 사용
+                from: 'onboarding@resend.dev', // 이름(Display Name) 제거하고 순수 이메일만 사용
                 to: ADMIN_EMAILS,
                 subject: subject,
                 html: html
